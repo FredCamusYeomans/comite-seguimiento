@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Comité de Seguimiento ITL</title>
+<meta name="description" content="Plataforma piloto del Comité de Seguimiento de la PMO del ITL: fichas, tablero, agenda, acuerdos e historial.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F18700'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='23' font-weight='700' text-anchor='middle' fill='%231A1A1A'%3EITL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: dark ITL header band with tabs, then one centered work column (1240px) of cards and tables. */
+:root {
+  --bg: #F6F5F3; --surface: #FFFFFF; --surface-2: #F1EFEC; --ink: #1A1A1A; --ink-2: #5A5753; --muted: #8A8782;
+  --line: #E4E1DC; --line-2: #D3CFC8; --accent: #F18700; --accent-ink: #A85600; --accent-soft: #FFF1E0;
+  --on-accent: #1A1A1A; --input: #FFFBEB; --input-line: #E9D9A6; --focus: #F18700;
+  --head: #1A1A1A; --head-ink: #FFFFFF; --head-muted: #B9B5AE; --head-line: #343230;
+  --verde: #2E7D32; --verde-soft: #E6F2E7; --verde-ink: #1F5E23;
+  --amarillo: #F2BE3C; --amarillo-soft: #FDF3D6; --amarillo-ink: #6E5000;
+  --rojo: #C62828; --rojo-soft: #FBE6E6; --rojo-ink: #A11E1E;
+  --gris: #8F8F8F; --gris-soft: #EEEDEB; --gris-ink: #555; --sinact: #6E6E6E; --revisar: #6D4C41;
+  --revisar-soft: #F0E9E6; --revisar-ink: #5A3D34; --on-sem: #FFFFFF; --on-amarillo: #1A1A1A;
+  --shadow: 0 1px 2px rgba(26, 26, 26, .06), 0 2px 8px rgba(26, 26, 26, .04);
+  --f-display: 'Outfit', 'Century Gothic', 'Avenir Next', system-ui, sans-serif;
+  --f-text: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 10px; --r-sm: 7px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131312; --surface: #1C1B1A; --surface-2: #252422; --ink: #F1EFEC; --ink-2: #BDB8B0; --muted: #8E8981;
+    --line: #2F2D2A; --line-2: #3C3935; --accent: #F59A24; --accent-ink: #FFB459; --accent-soft: #33240F;
+    --on-accent: #1A1A1A; --input: #24211A; --input-line: #4A4126; --focus: #F59A24;
+    --head: #0B0B0A; --head-ink: #F1EFEC; --head-muted: #A29D95; --head-line: #2A2826;
+    --verde: #3E9444; --verde-soft: #1C2B1D; --verde-ink: #8ED493;
+    --amarillo: #E9B83E; --amarillo-soft: #2F2814; --amarillo-ink: #F1CF73;
+    --rojo: #D84343; --rojo-soft: #341B1B; --rojo-ink: #F29A9A;
+    --gris: #77736E; --gris-soft: #2A2927; --gris-ink: #C4C0BA; --sinact: #66625D; --revisar: #8A6355;
+    --revisar-soft: #2E2420; --revisar-ink: #D9B8AC; --on-sem: #FFFFFF; --on-amarillo: #1A1A1A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131312; --surface: #1C1B1A; --surface-2: #252422; --ink: #F1EFEC; --ink-2: #BDB8B0; --muted: #8E8981;
+  --line: #2F2D2A; --line-2: #3C3935; --accent: #F59A24; --accent-ink: #FFB459; --accent-soft: #33240F;
+  --on-accent: #1A1A1A; --input: #24211A; --input-line: #4A4126; --focus: #F59A24;
+  --head: #0B0B0A; --head-ink: #F1EFEC; --head-muted: #A29D95; --head-line: #2A2826;
+  --verde: #3E9444; --verde-soft: #1C2B1D; --verde-ink: #8ED493;
+  --amarillo: #E9B83E; --amarillo-soft: #2F2814; --amarillo-ink: #F1CF73;
+  --rojo: #D84343; --rojo-soft: #341B1B; --rojo-ink: #F29A9A;
+  --gris: #77736E; --gris-soft: #2A2927; --gris-ink: #C4C0BA; --sinact: #66625D; --revisar: #8A6355;
+  --revisar-soft: #2E2420; --revisar-ink: #D9B8AC; --on-sem: #FFFFFF; --on-amarillo: #1A1A1A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 14px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--head); }
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 26px; font-weight: 600; line-height: 1.15; }
+h2 { font-size: 19px; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 15px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent-ink); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num, td.num, .tnum { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--head); color: var(--head-ink);
+  border-bottom: 1px solid var(--head-line); }
+.top-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-block: 12px 8px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: #1A1A1A; display: grid;
+  place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+.brand-name { font-family: var(--f-display); font-weight: 600; font-size: 18px; white-space: nowrap; }
+.brand-sub { color: var(--head-muted); font-size: 12px; }
+.top-meta { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.meta-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--head-line); border-radius: 999px;
+  padding: 4px 10px; font-size: 12px; color: var(--head-muted); white-space: nowrap; }
+.meta-pill b { color: var(--head-ink); font-weight: 600; }
+.meta-pill.ok b { color: #8ED493; }
+.meta-pill.pend b { color: #FFC06B; }
+.me { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--head-muted); }
+.me img { width: 22px; height: 22px; border-radius: 50%; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-top: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { appearance: none; border: 0; background: none; color: var(--head-muted); padding: 9px 12px 11px; font-size: 13.5px;
+  font-weight: 500; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; text-decoration: none; }
+.tab:hover { color: var(--head-ink); }
+.tab[aria-current="page"] { color: var(--head-ink); border-bottom-color: var(--accent); }
+.tab .step { font-size: 11px; color: var(--accent); margin-right: 5px; font-weight: 600; }
+
+/* page */
+main { padding-block: 22px 48px; }
+.page-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  margin-bottom: 18px; }
+.page-head .lead { color: var(--ink-2); margin-top: 6px; max-width: 70ch; }
+.eyebrow { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; }
+.stack { display: grid; gap: 18px; }
+.stack > *, .card, .card-b { min-width: 0; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.grid-2 > * { min-width: 0; }
+.grid-2.tab-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .grid-2, .grid-2.tab-grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.card-h .hint { color: var(--muted); font-size: 12.5px; }
+.card-b { padding: 14px 16px; }
+.card-b.flush { padding: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.note { font-size: 12.5px; color: var(--ink-2); }
+.empty { padding: 22px 16px; color: var(--muted); text-align: center; }
+
+/* banners */
+.banner { border-radius: var(--r); padding: 11px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  font-size: 13.5px; margin-bottom: 16px; }
+.banner.ej { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.banner.warn { background: var(--rojo-soft); border: 1px solid color-mix(in srgb, var(--rojo) 30%, transparent); color: var(--ink); }
+.banner.info { background: var(--surface-2); border: 1px solid var(--line); }
+.banner .grow { flex: 1 1 260px; min-width: 0; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; padding: 3px 10px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; line-height: 1.35; }
+.chip.lg { font-size: 14px; padding: 6px 16px; }
+.chip.sq { border-radius: 6px; min-width: 74px; }
+.s-VERDE { background: var(--verde); color: var(--on-sem); }
+.s-AMARILLO { background: var(--amarillo); color: var(--on-amarillo); }
+.s-ROJO, .s-VENCIDO, .i-ALTO { background: var(--rojo); color: var(--on-sem); }
+.s-SIN-DATOS { background: var(--gris); color: var(--on-sem); }
+.s-SIN-ACTUALIZAR { background: var(--sinact); color: var(--on-sem); }
+.s-REVISAR, .s-REVISAR-DATOS, .i-SIN-ANALISIS { background: var(--revisar); color: var(--on-sem); }
+.s-NO-APLICA, .s-Cancelado, .i-BAJO { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+.i-MEDIO { background: var(--amarillo); color: var(--on-amarillo); }
+.s-Cumplido { background: var(--verde); color: var(--on-sem); }
+.s-En-plazo { background: var(--verde-soft); color: var(--verde-ink); }
+.soft.s-VERDE { background: var(--verde-soft); color: var(--verde-ink); }
+.soft.s-AMARILLO { background: var(--amarillo-soft); color: var(--amarillo-ink); }
+.soft.s-ROJO { background: var(--rojo-soft); color: var(--rojo-ink); }
+.soft.s-SIN-DATOS, .soft.s-SIN-ACTUALIZAR, .soft.s-NO-APLICA { background: var(--gris-soft); color: var(--gris-ink); border: 0; }
+.soft.s-REVISAR, .soft.s-REVISAR-DATOS { background: var(--revisar-soft); color: var(--revisar-ink); }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.pil { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.pil .dot { width: 9px; height: 9px; }
+.trend { font-weight: 600; white-space: nowrap; }
+.trend.down { color: var(--rojo-ink); }
+.trend.up { color: var(--verde-ink); }
+.trend.flat, .trend.none { color: var(--muted); font-weight: 500; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px 11px;
+  display: grid; gap: 2px; position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--tc, var(--line-2)); }
+.tile .v { font-family: var(--f-display); font-size: 28px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 12px; color: var(--ink-2); line-height: 1.25; }
+.tile.hot .v { color: var(--rojo-ink); }
+
+/* agenda */
+.agenda { list-style: none; margin: 0; padding: 0; }
+.ag { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.ag:first-child { border-top: 0; }
+.ag-n { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid;
+  place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 15px; }
+.ag-top { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.ag-name { font-weight: 600; font-size: 15px; }
+.ag-name a { color: var(--ink); text-decoration: none; }
+.ag-name a:hover { text-decoration: underline; }
+.ag-dec { margin-top: 6px; }
+.ag-imp { margin-top: 8px; border-radius: var(--r-sm); padding: 8px 10px; font-size: 13px; display: flex; gap: 8px;
+  align-items: flex-start; }
+.ag-imp.ALTO { background: var(--rojo-soft); }
+.ag-imp.MEDIO { background: var(--amarillo-soft); }
+.ag-imp.BAJO, .ag-imp.none { background: var(--surface-2); }
+.ag-imp.SIN-ANALISIS { background: var(--revisar-soft); }
+.ag-who { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+.ag-who.esc { color: var(--accent-ink); font-weight: 600; }
+.timebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line);
+  background: var(--surface-2); border-radius: 0 0 var(--r) var(--r); }
+.meter { flex: 1 1 200px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 120px; }
+.meter > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.meter.over > span { background: var(--rojo); }
+
+/* tables */
+.tw { overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th { text-align: left; font-weight: 600; font-size: 11.5px; color: var(--ink-2); padding: 8px 10px;
+  border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface-2); }
+table.t td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.c, table.t th.c { text-align: center; }
+table.t td.r, table.t th.r { text-align: right; }
+table.t tr.live td { background: var(--accent-soft); }
+table.t .nm { font-weight: 600; }
+table.t .nm a { color: var(--ink); text-decoration: none; }
+table.t .nm a:hover { text-decoration: underline; }
+.minw-160 { min-width: 160px; }
+.minw-180 { min-width: 180px; }
+.minw-200 { min-width: 200px; }
+.minw-220 { min-width: 220px; }
+.minw-240 { min-width: 240px; }
+
+/* buttons */
+.btn { appearance: none; border: 1px solid transparent; border-radius: 8px; padding: 8px 14px; font-weight: 600;
+  font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.btn:hover { filter: brightness(1.05); }
+.btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+.btn.ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.danger { background: var(--rojo); color: #fff; }
+.btn.sm { padding: 5px 10px; font-size: 12.5px; }
+.btn.link { background: none; border: 0; padding: 0; color: var(--accent-ink); font-weight: 600; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* forms */
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px 14px; }
+.fgrid.c2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.f { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.f > .seg { justify-self: start; }
+@media (min-width: 700px) { .f.span2 { grid-column: span 2; } }
+.f > label, .lbl { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.f .help { font-size: 11.5px; color: var(--muted); }
+.in { width: 100%; background: var(--input); border: 1px solid var(--input-line); border-radius: 7px; padding: 7px 9px;
+  min-height: 36px; }
+.in:disabled, .in[readonly] { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+textarea.in { resize: vertical; min-height: 64px; line-height: 1.4; }
+.in.num { text-align: right; }
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { appearance: none; border: 0; background: var(--surface); padding: 6px 12px; cursor: pointer; font-weight: 600;
+  font-size: 13px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.seg button:disabled { cursor: not-allowed; }
+
+/* ficha */
+.ficha-head { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.save { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.save.err { color: var(--rojo-ink); font-weight: 600; }
+.save.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+.save.busy::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.sec { scroll-margin-top: 120px; }
+.sec-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent);
+  color: var(--on-accent); font-size: 12px; font-weight: 700; margin-right: 8px; font-family: var(--f-display); }
+.result { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.result .k { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.result .val { margin-top: 4px; font-weight: 600; }
+.result .big { font-family: var(--f-display); font-size: 22px; font-weight: 600; }
+.dims { display: grid; gap: 0; }
+.dim { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(190px, .9fr);
+  gap: 12px; align-items: end; padding: 12px 16px; border-top: 1px solid var(--line); }
+.dim:first-child { border-top: 0; }
+.dim .dn { font-weight: 600; align-self: center; }
+.dim .calc { display: grid; gap: 5px; justify-items: end; align-self: center; }
+.calc-now, .calc-prev { display: inline-flex; gap: 8px; align-items: center; }
+.dim .ind { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+@media (max-width: 820px) {
+  .dim { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dim .dn { grid-column: 1 / -1; }
+  .dim .calc { grid-column: 1 / -1; justify-items: start; }
+}
+.rowcard { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; display: grid; gap: 10px;
+  background: var(--surface); }
+.rowcard-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rowcard-h .t { font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.impbox { border-radius: var(--r-sm); background: var(--surface-2); padding: 12px; display: grid; gap: 10px; }
+.impres { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; font-size: 13px; }
+.lectura { border-radius: var(--r-sm); padding: 12px 14px; background: var(--ink); color: var(--surface); display: flex;
+  gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.lectura .lbl { color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; }
+.lectura p { flex: 1 1 300px; min-width: 0; }
+
+/* lists of projects */
+.plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.pcard { display: grid; gap: 8px; padding: 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
+  text-decoration: none; color: inherit; box-shadow: var(--shadow); }
+.pcard:hover { border-color: var(--line-2); }
+.pcard .nm { font-weight: 600; }
+.pcard .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-nav a { display: inline-flex; gap: 7px; align-items: center; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); text-decoration: none; color: var(--ink); font-weight: 500; font-size: 13px;
+  background: var(--surface); }
+.pill-nav a[aria-current="page"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.minirow { display: flex; gap: 4px; }
+.minirow .dot { width: 11px; height: 11px; }
+
+/* blocks of the session */
+.blocks { display: grid; grid-template-columns: 1fr 1fr 3fr 1fr; gap: 6px; }
+.blk { border-radius: var(--r-sm); padding: 10px 12px; background: var(--surface-2); display: grid; gap: 4px; min-width: 0; }
+.blk.main { background: var(--accent-soft); }
+.blk .m { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.blk .n { font-weight: 700; font-size: 13px; font-family: var(--f-display); }
+@media (max-width: 700px) { .blocks { grid-template-columns: 1fr 1fr; } }
+
+/* guide */
+.steps { counter-reset: s; display: grid; gap: 10px; }
+.step-c { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.step-c .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent);
+  color: var(--on-accent); font-weight: 700; font-family: var(--f-display); }
+.step-c .when { font-size: 12px; color: var(--accent-ink); font-weight: 600; }
+
+/* toast and loading */
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 9px; font-size: 13.5px; z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25); max-width: min(560px, calc(100vw - 32px)); }
+.skel { height: 14px; border-radius: 6px; background: var(--surface-2); }
+.confirm { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--r-sm);
+  background: var(--rojo-soft); font-size: 13px; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .tab, .btn, .pcard { transition: background-color .15s, border-color .15s, color .15s; } }
+@media (max-width: 640px) {
+  h1 { font-size: 22px; }
+  .brand-sub { display: none; }
+  .top-meta { margin-left: 0; justify-content: flex-start; }
+}
+
+table.t.compact th, table.t.compact td { padding: 7px 7px; }
+table.t.compact th .dot { width: 10px; height: 10px; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+a.plink { color: var(--ink); text-decoration: none; font-weight: 600; }
+a.plink:hover { text-decoration: underline; }
+.ficha-side { display: grid; gap: 6px; justify-items: start; }
+@media (min-width: 700px) { .ficha-side { justify-items: end; text-align: right; } }
+.dtags { display: inline-flex; gap: 3px; }
+.dtag { font-size: 10px; font-weight: 700; border-radius: 4px; width: 32px; padding: 3px 0; text-align: center; letter-spacing: .02em; line-height: 1.3; }
+.dtag.none { border: 1px dashed var(--line-2); color: var(--muted); background: transparent; }
+.legend { font-size: 11.5px; color: var(--muted); padding: 8px 16px 12px; }
+
+.nw { white-space: nowrap; }
+.pboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+.pboard > * { min-width: 0; }
+.pcol { display: grid; gap: 10px; align-content: start; }
+.pcol-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.pcol-h .pil { font-size: 14px; color: var(--ink); font-weight: 600; }
+.pcol-list { display: grid; gap: 10px; }
+
+
+/* acceso y cuenta */
+.login-wrap { min-height: calc(100vh - 200px); display: grid; place-items: center; padding-block: 8px 40px; }
+.login { width: min(420px, 100%); }
+.login h1 { font-size: 24px; margin-top: 4px; }
+.login .lead { color: var(--ink-2); margin-top: 6px; }
+.login .btn { justify-content: center; padding-block: 10px; }
+.login-err { background: var(--rojo-soft); color: var(--rojo-ink); border-radius: var(--r-sm); padding: 8px 10px; font-size: 13px; }
+.top-btn { appearance: none; background: none; border: 1px solid var(--head-line); color: var(--head-muted); border-radius: 999px;
+  padding: 4px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.top-btn:hover { color: var(--head-ink); border-color: var(--head-muted); }
+.me a { color: var(--head-ink); text-decoration: none; font-weight: 600; }
+.me a:hover { text-decoration: underline; }
+.grid-2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .grid-2.even { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header id="top" class="top"><div class="wrap"><div class="top-row"><div class="brand"><div class="brand-mark" aria-hidden="true">ITL</div><div><div class="brand-name">Comité de Seguimiento</div><div class="brand-sub">Plataforma piloto de la PMO</div></div></div></div></div></header>
+<main id="app"><div class="wrap"><p class="muted">Cargando el comité…</p></div></main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+(function () {
+/* LOGIC-START: pure functions, same rules as the Excel (no DOM, no database) */
+const PILARES_DEF = [
+  { codigo: 'DES', nombre: 'Descarbonización', color: '#F18700' },
+  { codigo: 'MIN', nombre: 'Minería sostenible', color: '#8D6E63' },
+  { codigo: 'H2V', nombre: 'Hidrógeno verde', color: '#1F6F8B' },
+  { codigo: 'LIT', nombre: 'Litio', color: '#7B5EA7' },
+];
+const CRITERIOS_DEF = {
+  alcance: { verde: 1, amarillo: 0.9 }, plazo: { verde: 0, amarillo: 10 }, costo: { verde: 0, amarillo: 0.05 },
+  acuerdos: { verde: 1, amarillo: 0.8 }, tolerancia: 0.1, impactoAlto: { dias: 10, pct: 0.05 },
+  minPorProyecto: 5, bloqueDecisiones: 30, duracion: 60,
+};
+const RIESGOS_DEF = [
+  { nombre: 'El convenio o Corfo', critico: true }, { nombre: 'La seguridad o la normativa', critico: true },
+  { nombre: 'La meta del pilar', critico: false }, { nombre: 'La relación con el socio', critico: false },
+  { nombre: 'La calidad técnica', critico: false }, { nombre: 'La reputación del ITL', critico: false },
+  { nombre: 'Los recursos del equipo', critico: false },
+];
+const MECANISMOS_DEF = ['Innovación Abierta', 'Test Beds', 'Alianzas Estratégicas', 'Escalamiento Industrial'];
+const NIVELES_DEF = ['Simplificada', 'Estándar', 'Compleja', 'Estratégica'];
+const DIMS = [
+  { key: 'alcance', nombre: 'Alcance y entregables', corto: 'Alcance', l1: 'Entregables exigibles al corte',
+    l2: 'De ellos, aceptados', kind: 'ratio', crit: 'alcance' },
+  { key: 'plazo', nombre: 'Plazo del próximo hito crítico', corto: 'Plazo', l1: 'Fecha base del hito',
+    l2: 'Fecha pronosticada', kind: 'days' },
+  { key: 'costo', nombre: 'Costo al término', corto: 'Costo', l1: 'Presupuesto vigente ($)',
+    l2: 'Costo estimado al término ($)', kind: 'cost' },
+  { key: 'bloqueos', nombre: 'Bloqueos y cuellos de botella', corto: 'Bloqueos', l1: 'Bloqueos activos',
+    l2: 'De ellos, sin solución a tiempo', kind: 'count', tail: 'sin solución' },
+  { key: 'riesgos', nombre: 'Riesgos críticos', corto: 'Riesgos', l1: 'Riesgos críticos activos',
+    l2: 'De ellos, sin respuesta eficaz', kind: 'count', tail: 'sin respuesta' },
+  { key: 'acuerdos', nombre: 'Acuerdos y compromisos', corto: 'Acuerdos', l1: 'Compromisos exigibles al corte',
+    l2: 'De ellos, cumplidos en plazo', kind: 'ratio', crit: 'acuerdos' },
+];
+const TRES = ['ROJO', 'AMARILLO', 'VERDE'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
+  'noviembre', 'diciembre'];
+const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+function isNum(x) { return typeof x === 'number' && isFinite(x); }
+function numOrNull(x) {
+  if (isNum(x)) return x;
+  if (typeof x === 'string' && x.trim() !== '') {
+    const n = Number(x.replace(/\s/g, '').replace(/\./g, '').replace(',', '.'));
+    return isFinite(n) ? n : null;
+  }
+  return null;
+}
+function isoOk(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function isoToUTC(s) { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); }
+function daysBetween(a, b) { return Math.round((isoToUTC(b) - isoToUTC(a)) / 86400000); }
+function dmy(s) { if (!isoOk(s)) return ''; const [y, m, d] = s.split('-'); return `${d}-${m}-${y}`; }
+function fechaLarga(s, conDia) {
+  if (!isoOk(s)) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  const wd = DIAS_SEM[new Date(isoToUTC(s)).getUTCDay()];
+  return `${conDia ? wd + ' ' : ''}${d} de ${MESES[m - 1]} de ${y}`;
+}
+function mesCorto(s) { if (!isoOk(s)) return ''; const [y, m] = s.split('-').map(Number); return `${MESES[m - 1].slice(0, 3)} ${y}`; }
+function lowerFirst(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+function upperFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function decComma(x) { return String(x).replace('.', ','); }
+function round1(x) { return Math.round(x * 10) / 10; }
+function fmtInt(n) { return isNum(n) ? Math.round(n).toLocaleString('es-CL') : ''; }
+function fmtPesos(n) { return isNum(n) ? '$ ' + Math.round(n).toLocaleString('es-CL') : ''; }
+function fmtPct(x, dec) {
+  if (!isNum(x)) return '';
+  const v = (x * 100).toFixed(dec || 0);
+  return decComma(String(Number(v))) + ' %';
+}
+function fmtPctSigned(x) {
+  if (!isNum(x)) return '';
+  const v = (x * 100).toFixed(1);
+  return (x > 0 ? '+' : '') + decComma(v) + ' %';
+}
+function rankEstado(s) { return s === 'VERDE' ? 3 : s === 'AMARILLO' ? 2 : s === 'ROJO' ? 1 : 0; }
+function rankImpacto(s) { return s === 'ALTO' ? 4 : s === 'SIN ANÁLISIS' ? 3 : s === 'MEDIO' ? 2 : s === 'BAJO' ? 1 : 0; }
+function nivelDeRank(r) { return ['', 'BAJO', 'MEDIO', 'SIN ANÁLISIS', 'ALTO'][r] || ''; }
+
+function criterios(cfg) {
+  const c = (cfg && cfg.criterios) || {};
+  const out = JSON.parse(JSON.stringify(CRITERIOS_DEF));
+  for (const k of Object.keys(out)) {
+    if (c[k] === undefined || c[k] === null) continue;
+    if (typeof out[k] === 'object') Object.assign(out[k], c[k]); else out[k] = c[k];
+  }
+  return out;
+}
+function riesgosLista(cfg) { return (cfg && Array.isArray(cfg.riesgos) && cfg.riesgos.length) ? cfg.riesgos : RIESGOS_DEF; }
+function pilaresLista(cfg) { return (cfg && Array.isArray(cfg.pilares) && cfg.pilares.length) ? cfg.pilares : PILARES_DEF; }
+
+function evalDim(d, v, C) {
+  const a = v ? v.a : null, b = v ? v.b : null;
+  if (d.kind === 'days') {
+    if (!isoOk(a) || !isoOk(b)) return { estado: 'SIN DATOS', pts: null, ind: null, indTxt: '' };
+    const days = Math.max(0, daysBetween(a, b));
+    const pts = days <= C.plazo.verde ? 2 : days <= C.plazo.amarillo ? 1 : 0;
+    return { estado: TRES[pts], pts, ind: days, indTxt: days + (days === 1 ? ' día' : ' días') };
+  }
+  const A = numOrNull(a), B = numOrNull(b);
+  if (A === null || B === null) return { estado: 'SIN DATOS', pts: null, ind: null, indTxt: '' };
+  if (d.kind === 'ratio') {
+    if (A < 0 || B < 0 || B > A) return { estado: 'REVISAR', pts: null, ind: null, indTxt: '' };
+    if (A === 0) return { estado: 'NO APLICA', pts: null, ind: null, indTxt: '' };
+    const r = B / A, c = C[d.crit];
+    const pts = r >= c.verde ? 2 : r >= c.amarillo ? 1 : 0;
+    return { estado: TRES[pts], pts, ind: r, indTxt: fmtPct(r) };
+  }
+  if (d.kind === 'cost') {
+    if (A <= 0 || B < 0) return { estado: 'REVISAR', pts: null, ind: null, indTxt: '' };
+    const g = (B - A) / A;
+    const pts = g <= C.costo.verde ? 2 : g <= C.costo.amarillo ? 1 : 0;
+    return { estado: TRES[pts], pts, ind: g, indTxt: fmtPctSigned(g) };
+  }
+  if (B > A || A < 0 || B < 0) return { estado: 'REVISAR', pts: null, ind: null, indTxt: '' };
+  const pts = B > 0 ? 0 : A > 0 ? 1 : 2;
+  return { estado: TRES[pts], pts, ind: B, indTxt: A === 0 ? 'Ninguno' : `${B} ${d.tail}` };
+}
+
+function riesgoCritico(nombre, cfg) {
+  if (!nombre) return false;
+  const r = riesgosLista(cfg).find(x => x.nombre === nombre);
+  return !!(r && r.critico);
+}
+
+function evalImpacto(dec, k, presupuesto, cfg) {
+  if (!dec || !(dec.que || '').trim()) return null;
+  const C = criterios(cfg);
+  const im = dec.impacto || {};
+  const dias = numOrNull(im.dias), costo = numOrNull(im.costo), hitos = numOrNull(im.hitos);
+  const riesgo = (im.riesgo || '').trim(), nota = (im.comoSeNota || '').trim();
+  const pres = numOrNull(presupuesto);
+  const pct = (costo && pres > 0) ? costo / pres : null;
+  let nivel;
+  if (dias === null && costo === null && hitos === null && !riesgo && !nota) nivel = 'SIN ANÁLISIS';
+  else if ((dias || 0) > C.impactoAlto.dias || (pct || 0) > C.impactoAlto.pct || riesgoCritico(riesgo, cfg)) nivel = 'ALTO';
+  else if ((dias || 0) > 0 || (pct || 0) > 0 || (hitos || 0) > 0 || riesgo) nivel = 'MEDIO';
+  else nivel = 'BAJO';
+  const R = dias > 0 ? `se atrasa ${fmtInt(dias)} ${dias === 1 ? 'día' : 'días'}` : '';
+  const S = costo > 0 ? `cuesta $${decComma(round1(costo / 1e6))} M más` + (pct !== null ? ` (${decComma(round1(pct * 100))} %)` : '') : '';
+  const T = hitos > 0 ? `deja ${hitos} ${hitos === 1 ? 'hito' : 'hitos'} en riesgo` : '';
+  const parts = [R, S, T].filter(Boolean);
+  const L = parts.length === 3 ? `${R}, ${S} y ${T}` : parts.length === 2 ? `${parts[0]} y ${parts[1]}` : (parts[0] || '');
+  const U = riesgo ? `Riesgo principal: ${lowerFirst(riesgo)}.` : '';
+  let corto, frase;
+  if (nivel === 'SIN ANÁLISIS') {
+    corto = 'Falta el análisis de impacto.';
+    frase = `Falta completar el impacto de la decisión ${k}.`;
+  } else {
+    corto = L ? upperFirst(L) + '.' + (U ? ' ' + U : '') : U ? U : nota ? nota : 'Sin efecto relevante.';
+    frase = 'Si no se decide' + (isoOk(dec.fechaLimite) ? ` antes del ${dmy(dec.fechaLimite)}` : '') + ', ' +
+      (L ? `el proyecto ${L}.` + (U ? ' ' + U : '') : riesgo ? `el riesgo principal es ${lowerFirst(riesgo)}.` :
+        nota ? lowerFirst(nota) : 'no hay un efecto relevante.');
+  }
+  const quien = dec.corresponde === 'Sí' ? 'Comité de Seguimiento' : dec.corresponde === 'No' ? 'Comité Estratégico (se escala)' : '';
+  return { nivel, rank: rankImpacto(nivel), pct, corto, frase, quien, dias, costo, hitos, riesgo };
+}
+
+function anteriorDe(pid, historial, comite) {
+  let best = null;
+  for (const h of historial || []) {
+    if (!h || !isoOk(h.fecha) || !h.proyectos || !h.proyectos[pid]) continue;
+    if (comite && !(h.fecha < comite)) continue;
+    if (!best || h.fecha > best.fecha) best = h;
+  }
+  return best ? { fecha: best.fecha, snap: best.proyectos[pid] } : null;
+}
+
+/* Everything the Excel computes for one project in the committee being prepared. */
+function evaluarProyecto(p, cfg, historial) {
+  const C = criterios(cfg);
+  const f = (p && p.ficha) || {};
+  const dims = DIMS.map(d => evalDim(d, (f.dims || {})[d.key], C));
+  const S = dims.map(r => r.estado);
+  let global;
+  if (cfg && cfg.corte && f.corte !== cfg.corte) global = 'SIN ACTUALIZAR';
+  else if (f.alerta) global = 'ROJO';
+  else if (S.includes('ROJO')) global = 'ROJO';
+  else if (S.includes('REVISAR')) global = 'REVISAR DATOS';
+  else if (S.includes('SIN DATOS')) global = 'SIN DATOS';
+  else if (S.includes('AMARILLO')) global = 'AMARILLO';
+  else if (S.includes('VERDE')) global = 'VERDE';
+  else global = 'SIN DATOS';
+  const pts = dims.filter(r => r.pts !== null).map(r => r.pts);
+  let indice = null;
+  if (pts.length) indice = S.some(s => s === 'SIN DATOS' || s === 'REVISAR') ? 'Incompleto' : pts.reduce((a, b) => a + b, 0) / (2 * pts.length);
+  const conDatos = `${pts.length + S.filter(s => s === 'NO APLICA').length} de 6`;
+  const decs = (f.decisiones || []).filter(d => d && (d.que || '').trim());
+  const presupuesto = ((f.dims || {}).costo || {}).a;
+  const impactos = decs.map((d, i) => evalImpacto(d, i + 1, presupuesto, cfg));
+  const maxRank = impactos.reduce((m, x) => Math.max(m, x ? x.rank : 0), 0);
+  const imp = nivelDeRank(maxRank);
+  let principal = null;
+  if (maxRank > 0) principal = impactos.reduce((best, x) => (best === null || x.rank > best.rank) ? x : best, null);
+  const pide = decs.length > 0;
+  const pideTxt = !pide ? 'No pide decisiones al Comité' : imp === 'SIN ANÁLISIS' ? 'Pide decisión, pero falta su impacto' :
+    `Pide decisión. Si no se decide, el impacto es ${imp.toLowerCase()}`;
+  const costoG = dims[2].ind;
+  const escala = decs.some(d => d.corresponde === 'No') || (isNum(costoG) && costoG >= C.tolerancia);
+  const avisoCosto = (isNum(costoG) && costoG >= C.tolerancia) ?
+    `Atención: el sobrecosto supera la tolerancia del Comité (${fmtPct(C.tolerancia)}), así que esa decisión le corresponde al Comité Estratégico.` : '';
+  let agenda;
+  if (global === 'SIN ACTUALIZAR') agenda = 'Regularizar';
+  else if (global === 'ROJO' || pide) agenda = 'Sí';
+  else if (global === 'SIN DATOS' || global === 'REVISAR DATOS') agenda = 'Regularizar';
+  else agenda = 'No';
+  const ant = anteriorDe(p && p.id, historial, cfg && cfg.comite);
+  let tend = 'Primer registro';
+  if (ant) {
+    const a = rankEstado(global), b = rankEstado(ant.snap.global);
+    tend = (!a || !b) ? 'Sin comparación' : a > b ? 'Mejoró' : a < b ? 'Empeoró' : 'Se mantiene';
+  }
+  const flechas = DIMS.map((d, i) => {
+    if (!ant || !ant.snap.dims) return '';
+    const a = rankEstado(dims[i].estado), b = rankEstado(ant.snap.dims[d.key]);
+    return (!a || !b) ? '' : a > b ? '▲' : a < b ? '▼' : '=';
+  });
+  const decShow = decs.length ? decs[0].que + (decs.length > 1 ? ' (y una decisión más)' : '') :
+    (global === 'ROJO' ? 'No pide decisiones: el Comité revisa cómo apoyar' : '');
+  const motivoReg = agenda !== 'Regularizar' ? '' : global === 'SIN ACTUALIZAR' ? 'La ficha no tiene el corte del mes: el JP debe actualizarla.' :
+    global === 'REVISAR DATOS' ? 'Hay datos inconsistentes que el JP debe revisar.' : 'Faltan datos: el JP debe completarlos antes del próximo corte.';
+  return {
+    id: p && p.id, dims, global, indice, conDatos, decs, impactos, imp, impRank: maxRank,
+    frase: principal ? principal.frase : '', corto: principal ? principal.corto : '', pide, pideTxt, escala,
+    quien: escala ? 'Comité Estratégico (se escala)' : 'Comité de Seguimiento', avisoCosto, agenda,
+    anterior: ant, prev: ant ? ant.snap.global : '', prevIndice: ant ? ant.snap.indice : null, tend, flechas, decShow,
+    motivoReg, actualizada: !(cfg && cfg.corte && f.corte !== cfg.corte),
+  };
+}
+
+function situacionAcuerdo(a, comite) {
+  if (!a || !(a.texto || '').trim()) return '';
+  if (a.estado === 'Cumplido') return 'Cumplido';
+  if (a.estado === 'Cancelado') return 'Cancelado';
+  if (isoOk(a.plazo) && isoOk(comite) && a.plazo < comite) return 'VENCIDO';
+  return 'En plazo';
+}
+
+function ordenarProyectos(lista, cfg) {
+  const pil = pilaresLista(cfg).map(x => x.codigo);
+  return lista.slice().sort((a, b) => {
+    const pa = pil.indexOf(a.pilar), pb = pil.indexOf(b.pilar);
+    if (pa !== pb) return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb);
+    const oa = isNum(a.orden) ? a.orden : 999, ob = isNum(b.orden) ? b.orden : 999;
+    if (oa !== ob) return oa - ob;
+    return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es');
+  });
+}
+
+/* The whole committee: tiles, agenda, changes, projects to regularize and pillar health. */
+function evaluarCartera(proyectos, cfg, historial, acuerdos) {
+  const C = criterios(cfg);
+  const pil = pilaresLista(cfg);
+  const activos = ordenarProyectos((proyectos || []).filter(p => p && p.activo !== false), cfg);
+  const filas = activos.map(p => ({ p, e: evaluarProyecto(p, cfg, historial) }));
+  const pilIdx = code => { const i = pil.findIndex(x => x.codigo === code); return i < 0 ? pil.length : i; };
+  const clave = ({ p, e }) => (e.global === 'ROJO' ? 10000 : 20000) + (5 - e.impRank) * 1000 + (pilIdx(p.pilar) + 1) * 50 +
+    (isNum(p.orden) ? Math.min(p.orden, 49) : 49);
+  const agenda = filas.filter(x => x.e.agenda === 'Sí').sort((a, b) => clave(a) - clave(b) ||
+    String(a.p.nombre).localeCompare(String(b.p.nombre), 'es'));
+  const cambios = filas.filter(x => x.e.tend === 'Empeoró').concat(filas.filter(x => x.e.tend === 'Mejoró'));
+  const regularizar = filas.filter(x => x.e.agenda === 'Regularizar');
+  const situaciones = (acuerdos || []).map(a => situacionAcuerdo(a, cfg && cfg.comite));
+  const cuenta = (arr, fn) => arr.filter(fn).length;
+  const sinDatos = x => ['SIN DATOS', 'REVISAR DATOS', 'SIN ACTUALIZAR'].includes(x.e.global);
+  const minutos = agenda.length * C.minPorProyecto;
+  const tiles = {
+    proyectos: filas.length, verde: cuenta(filas, x => x.e.global === 'VERDE'),
+    amarillo: cuenta(filas, x => x.e.global === 'AMARILLO'), rojo: cuenta(filas, x => x.e.global === 'ROJO'),
+    sinDatos: cuenta(filas, sinDatos), empeoraron: cuenta(filas, x => x.e.tend === 'Empeoró'),
+    piden: cuenta(filas, x => x.e.pide), impactoAlto: cuenta(filas, x => x.e.imp === 'ALTO'),
+    escalan: cuenta(filas, x => x.e.escala), minutos, vencidos: situaciones.filter(s => s === 'VENCIDO').length,
+  };
+  const porPilar = pil.map(pl => {
+    const fs = filas.filter(x => x.p.pilar === pl.codigo);
+    return {
+      pilar: pl, filas: fs, proyectos: fs.length, verde: cuenta(fs, x => x.e.global === 'VERDE'),
+      amarillo: cuenta(fs, x => x.e.global === 'AMARILLO'), rojo: cuenta(fs, x => x.e.global === 'ROJO'),
+      sinDatos: cuenta(fs, sinDatos), empeoraron: cuenta(fs, x => x.e.tend === 'Empeoró'),
+      piden: cuenta(fs, x => x.e.pide), impactoAlto: cuenta(fs, x => x.e.imp === 'ALTO'),
+      minutos: cuenta(fs, x => x.e.agenda === 'Sí') * C.minPorProyecto,
+    };
+  });
+  const cabe = minutos <= C.bloqueDecisiones;
+  const tiempoTxt = cabe ? `Cabe en el bloque de ${C.bloqueDecisiones} minutos.` :
+    `Supera el bloque de ${C.bloqueDecisiones} minutos, así que se sigue el orden de la agenda: rojos e impacto alto primero.`;
+  const alDia = cuenta(filas, x => x.e.actualizada);
+  return { filas, agenda, cambios, regularizar, tiles, porPilar, minutos, cabe, tiempoTxt, alDia, C };
+}
+
+/* Photo of one project for the history (what the Excel copied from the Cierre sheet, plus the full ficha). */
+function fotoProyecto(p, e) {
+  const f = p.ficha || {};
+  return {
+    pilar: p.pilar || '', nombre: p.nombre || '', codigo: p.codigo || p.id, jp: p.jp || '', lider: p.lider || '',
+    orden: isNum(p.orden) ? p.orden : null, corte: f.corte || null, global: e.global,
+    indice: e.indice, dims: Object.fromEntries(DIMS.map((d, i) => [d.key, e.dims[i].estado])), frase: f.frase || '',
+    alerta: f.alerta ? 'Sí: ' + (f.alertaMotivo || '') : 'No',
+    cuellos: (f.cuellos || []).map(c => c.que).filter(Boolean), aspectos: (f.aspectos || []).map(a => a.que).filter(Boolean),
+    decisiones: e.decs.map((d, i) => ({ que: d.que, quien: e.impactos[i] ? e.impactos[i].quien : '' })),
+    imp: e.imp, impTxt: e.corto, hito: (f.hito || {}).nombre || '', hitoFecha: (f.hito || {}).fecha || null,
+    verifica: (f.hito || {}).verifica || '', preparo: f.preparo || '', reviso: f.reviso || '', ficha: f,
+  };
+}
+/* LOGIC-END */
+
+/* APP: state, data and the page shell */
+'use strict';
+const XLSX_URLS = ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'];
+
+/* ---------- DOM helpers: every value from the database goes in as text, never as markup */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  let value;
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k === 'value') value = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'hidden' || k === 'selected' || k === 'readOnly') el[k] = !!v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid === null || kid === undefined || kid === false || kid === '') continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  if (value !== undefined) el.value = value;
+  return el;
+}
+const $ = (sel, root) => (root || document).querySelector(sel);
+const cx = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
+const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+const same = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+function getPath(o, path) { return path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o); }
+function setPath(o, path, v) {
+  const ks = path.split('.'); let x = o;
+  for (let i = 0; i < ks.length - 1; i++) { if (x[ks[i]] == null || typeof x[ks[i]] !== 'object') x[ks[i]] = {}; x = x[ks[i]]; }
+  x[ks[ks.length - 1]] = v;
+}
+
+/* ---------- state */
+const S = {
+  db: null, user: null, dl: null, me: null, canWrite: null, readOnly: false, noDb: false, slow: false, fresh: false,
+  session: Math.random().toString(36).slice(2, 10), cfg: null,
+  proyectos: new Map(), acuerdos: new Map(), historial: new Map(), mensajes: new Map(),
+  loaded: { cfg: false, proyectos: false, acuerdos: false, historial: false, mensajes: false },
+  route: { view: 'tablero', arg: '' }, forms: {}, raw: {}, confirm: null, drafts: {}, names: {}, open: {},
+  needLogin: false, noConfig: false, noDbMsg: '', uid: null, loginForm: null, cuenta: null,
+  acuFiltro: 'abiertos', fichaFiltro: 'todas', busy: false,
+};
+const allLoaded = () => Object.values(S.loaded).every(Boolean);
+const proyectosArr = () => [...S.proyectos.values()];
+const acuerdosArr = () => [...S.acuerdos.values()];
+const historialArr = () => [...S.historial.values()];
+const editable = () => !!S.db && !S.readOnly;
+function pilarDe(code) { return pilaresLista(S.cfg).find(p => p.codigo === code) || { codigo: code || '', nombre: code || 'Sin pilar', color: '#8A8782' }; }
+function cartera() { return evaluarCartera(proyectosArr(), S.cfg, historialArr(), acuerdosArr()); }
+function registrado() { return !!(S.cfg && S.cfg.comite && S.historial.has(S.cfg.comite)); }
+function stamp() { return { por: (S.me && S.me.id) || null, en: new Date().toISOString(), sesion: S.session }; }
+
+/* ---------- small pieces */
+function chip(estado, opts) {
+  if (!estado) return h('span', { class: 'muted small', text: '—' });
+  const o = opts || {};
+  return h('span', { class: `chip${o.soft ? ' soft' : ''}${o.lg ? ' lg' : ''}${o.sq ? ' sq' : ''} s-${cx(estado)}`, text: o.label || estado });
+}
+function impChip(nivel, opts) {
+  if (!nivel) return h('span', { class: 'muted small', text: '—' });
+  return h('span', { class: `chip${opts && opts.lg ? ' lg' : ''} i-${cx(nivel)}`, text: nivel });
+}
+function pilChip(code) { const p = pilarDe(code); return h('span', { class: 'pil' }, h('span', { class: 'dot', style: `background:${p.color}` }), p.nombre); }
+function trend(t) {
+  const k = t === 'Empeoró' ? 'down' : t === 'Mejoró' ? 'up' : t === 'Se mantiene' ? 'flat' : 'none';
+  const ic = t === 'Empeoró' ? '▼ ' : t === 'Mejoró' ? '▲ ' : t === 'Se mantiene' ? '= ' : '';
+  return h('span', { class: `trend ${k}`, text: ic + (t || '') });
+}
+function indiceTxt(x) { return isNum(x) ? fmtPct(x) : (x || '—'); }
+function link(href, text, cls) { return h('a', { href, class: cls || null, text }); }
+const DIM_ABBR = { alcance: 'Alc', plazo: 'Plz', costo: 'Cst', bloqueos: 'Blq', riesgos: 'Rsg', acuerdos: 'Acu' };
+function dimTags(estados) {
+  return h('span', { class: 'dtags' }, DIMS.map((d, i) => {
+    const s = estados[i] || '';
+    return h('span', { class: 'dtag ' + (s ? 's-' + cx(s) : 'none'), title: `${d.nombre}: ${s || 'sin registro'}`, 'aria-label': `${d.corto}: ${s || 'sin registro'}`, text: DIM_ABBR[d.key] });
+  }));
+}
+function dimLegend() { return h('p', { class: 'legend', text: 'Dimensiones: Alc alcance, Plz plazo, Cst costo, Blq bloqueos, Rsg riesgos y Acu acuerdos. El color de cada cuadro es su estado.' }); }
+function card(title, hint, body, opts) {
+  const o = opts || {};
+  return h('section', { class: 'card' + (o.cls ? ' ' + o.cls : ''), id: o.id || null },
+    title ? h('div', { class: 'card-h' }, h('h2', { text: title }), hint ? (typeof hint === 'string' ? h('span', { class: 'hint', text: hint }) : hint) : null) : null,
+    h('div', { class: 'card-b' + (o.flush ? ' flush' : '') }, body));
+}
+function tile(v, l, color, hot) {
+  return h('div', { class: 'tile' + (hot ? ' hot' : ''), style: color ? `--tc:${color}` : null },
+    h('span', { class: 'v', text: String(v) }), h('span', { class: 'l', text: l }));
+}
+function pageHead(eyebrow, title, lead, actions) {
+  return h('div', { class: 'page-head' },
+    h('div', { style: 'min-width:0' }, eyebrow ? h('div', { class: 'eyebrow', text: eyebrow }) : null, h('h1', { text: title }),
+      lead ? h('p', { class: 'lead', text: lead }) : null),
+    actions ? h('div', { class: 'btn-row' }, actions) : null);
+}
+function quien(id) {
+  if (!id) return '';
+  const n = S.names[id];
+  if (n === undefined) { S.names[id] = ''; resolveNames([id]); }
+  return n || '';
+}
+let namesPending = new Set(), namesTimer = null;
+function resolveNames(ids) {
+  if (!S.user) return;
+  ids.forEach(i => namesPending.add(i));
+  clearTimeout(namesTimer);
+  namesTimer = setTimeout(async () => {
+    const list = [...namesPending]; namesPending = new Set();
+    try {
+      const ps = await S.user.profiles(list);
+      let changed = false;
+      for (const id of list) { const n = (ps[id] && ps[id].name) || ''; if (n && S.names[id] !== n) { S.names[id] = n; changed = true; } }
+      if (changed) scheduleRender();
+    } catch (e) { /* profiles never rejects; nothing to do */ }
+  }, 60);
+}
+function editadoTxt(meta, ejemplo) {
+  if (!meta || !meta.en) return ejemplo ? 'Datos de ejemplo cargados por la PMO.' : '';
+  const d = new Date(meta.en);
+  const f = isNaN(d) ? '' : d.toLocaleString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const n = quien(meta.por);
+  return `Última edición${n ? ' de ' + n : ''}: ${f}.`;
+}
+let toastT = null;
+function toast(msg) {
+  let el = $('#toast');
+  if (!el) { el = h('div', { id: 'toast', class: 'toast', role: 'status' }); document.body.append(el); }
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4200);
+}
+function handleWriteError(err, retry) {
+  const code = (err && err.code) || 'unavailable';
+  if (code === 'permission_denied') {
+    S.readOnly = true; S.canWrite = false; toast('No tiene permiso para editar. Pida a la PMO acceso de edición.'); scheduleRender(); return;
+  }
+  if (code === 'unauthenticated') { sesionPerdida(); return; }
+  if (code === 'not_found') { toast('Ese registro ya no existe: otra persona lo borró. La pantalla se actualizó.'); if (S.db) S.db.revisar(); return; }
+  if (code === 'too_large') { toast('El registro es demasiado grande para guardarlo. Acorte los textos e intente de nuevo.'); return; }
+  if (code === 'invalid_argument' && S.canWrite !== true) {
+    S.readOnly = true; toast('No tiene permiso para editar. Pida a la PMO acceso de edición.'); scheduleRender(); return;
+  }
+  if (code === 'unavailable' && retry && !retry.done) {
+    retry.done = true; setTimeout(retry, 800 + Math.random() * 800); toast('Sin conexión por un momento: reintentando…'); return;
+  }
+  if (code === 'quota_exceeded') { toast('La base de datos llegó a su límite. Borre registros antiguos o avise a la PMO.'); return; }
+  if (['revoked', 'not_granted', 'capability_disabled', 'capability_removed'].includes(code)) {
+    S.readOnly = true; toast('Se perdió el acceso de edición. Recargue la página.'); scheduleRender(); return;
+  }
+  toast('No se pudo guardar. Revise su conexión e intente de nuevo.');
+}
+async function write(fn, okMsg) {
+  if (!editable()) { toast('Modo de lectura: no puede editar.'); return false; }
+  try { await fn(); if (okMsg) toast(okMsg); return true; } catch (e) { handleWriteError(e); return false; }
+}
+
+/* ---------- rendering with focus kept in place */
+let pointerDown = false, renderPending = false;
+document.addEventListener('pointerdown', () => { pointerDown = true; }, true);
+document.addEventListener('pointerup', () => { pointerDown = false; if (renderPending) setTimeout(flush, 0); }, true);
+document.addEventListener('pointercancel', () => { pointerDown = false; if (renderPending) setTimeout(flush, 0); }, true);
+function scheduleRender() { renderPending = true; if (!pointerDown) requestAnimationFrame(flush); }
+function flush() { if (!renderPending || pointerDown) return; renderPending = false; render(); }
+function render() {
+  const ae = document.activeElement;
+  const app = $('#app');
+  const keep = ae && ae.id && app.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
+  const y = window.scrollY;
+  renderTop();
+  const view = h('div', { class: 'wrap' }, banners(), viewFor(S.route));
+  app.replaceChildren(view);
+  if (keep) {
+    const el = document.getElementById(keep.id);
+    if (el) { el.focus({ preventScroll: true }); try { if (keep.s != null && el.setSelectionRange) el.setSelectionRange(keep.s, keep.e); } catch (e) { /* not a text field */ } }
+  }
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+}
+
+/* ---------- routes: #tablero, #pilar-MIN, #fichas, #ficha-<id>, #acuerdos, #historia-<id>, #comite, #guia */
+const TABS = [['tablero', 'Tablero', '4'], ['pilar', 'Pilares', '3'], ['fichas', 'Fichas', '2'], ['acuerdos', 'Acuerdos', '6'],
+  ['historia', 'Historia', ''], ['comite', 'Comité', '1'], ['guia', 'Guía', '']];
+function parseHash() {
+  const raw = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  const m = raw.match(/^(tablero|pilar|fichas|ficha|acuerdos|historia|comite|guia|cuenta)(?:-(.+))?$/);
+  if (!m) return { view: 'tablero', arg: '' };
+  return { view: m[1], arg: m[2] || '' };
+}
+function go(hash) { if (location.hash !== '#' + hash) location.hash = hash; else { S.route = parseHash(); render(); } }
+window.addEventListener('hashchange', () => {
+  flushDrafts();
+  S.route = parseHash(); S.confirm = null;
+  if (S.route.view === 'pilar' && S.route.arg) { try { localStorage.setItem('cs-pilar', S.route.arg); } catch (e) { /* private mode */ } }
+  render(); window.scrollTo(0, 0);
+});
+window.addEventListener('pagehide', () => flushDrafts());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushDrafts(); });
+
+function renderTop() {
+  const top = $('#top');
+  const c = S.cfg || {};
+  const fuera = S.needLogin || S.noConfig;
+  const meta = fuera ? null : h('div', { class: 'top-meta' },
+    S.loaded.cfg ? h('span', { class: 'meta-pill' }, 'Comité ', h('b', { text: c.comite ? dmy(c.comite) : 'por definir' })) : null,
+    S.loaded.cfg ? h('span', { class: 'meta-pill' }, 'Corte ', h('b', { text: c.corte ? dmy(c.corte) : 'por definir' })) : null,
+    c.comite ? h('span', { class: 'meta-pill ' + (registrado() ? 'ok' : 'pend') }, 'Cierre ', h('b', { text: registrado() ? 'registrado' : 'pendiente' })) : null,
+    S.me ? h('span', { class: 'me' }, h('a', { href: '#cuenta', title: 'Mi cuenta: nombre y contraseña', text: S.me.name || S.me.email || 'Mi cuenta' })) : null,
+    S.me ? h('button', { class: 'top-btn', type: 'button', onclick: salir }, 'Salir') : null);
+  const tabs = fuera ? null : h('nav', { class: 'tabs', 'aria-label': 'Secciones' }, TABS.map(([v, label, step]) => {
+    const cur = S.route.view === v || (v === 'fichas' && S.route.view === 'ficha');
+    const href = v === 'pilar' ? '#pilar-' + (lastPilar() || 'DES') : '#' + v;
+    return h('a', { class: 'tab', href, 'aria-current': cur ? 'page' : null }, step ? h('span', { class: 'step', text: step }) : null, label);
+  }));
+  top.replaceChildren(h('div', { class: 'wrap' },
+    h('div', { class: 'top-row' },
+      h('div', { class: 'brand' }, h('div', { class: 'brand-mark', 'aria-hidden': 'true', text: 'ITL' }),
+        h('div', null, h('div', { class: 'brand-name', text: 'Comité de Seguimiento' }),
+          h('div', { class: 'brand-sub', text: 'Plataforma piloto de la PMO' }))),
+      meta),
+    tabs));
+}
+function lastPilar() {
+  if (S.route.view === 'pilar' && S.route.arg) return S.route.arg;
+  try { return localStorage.getItem('cs-pilar') || ''; } catch (e) { return ''; }
+}
+function banners() {
+  const out = [];
+  if (S.noDb) {
+    out.push(h('div', { class: 'banner warn', role: 'alert' }, h('div', { class: 'grow' },
+      h('b', { text: S.noDbMsg === 'install' ? 'Falta instalar la base de datos. ' : S.noDbMsg === 'perm' ? 'La base de datos no dio acceso. '
+        : 'No se pudo conectar con la base de datos. ' }),
+      S.noDbMsg === 'install' ? 'La PMO debe correr el archivo supabase/instalacion.sql en el SQL Editor de Supabase (vea el README del repositorio).'
+        : S.noDbMsg === 'perm' ? 'Revise que el archivo supabase/instalacion.sql se haya corrido completo. Si sigue igual, avise a la PMO.'
+        : 'Revise su conexión a internet y recargue la página. Si sigue igual, avise a la PMO.')));
+    return out;
+  }
+  if (S.slow && !allLoaded()) out.push(h('div', { class: 'banner info' }, h('div', { class: 'grow', text: 'Los datos están tardando en llegar. Revise su conexión; la página se actualiza sola cuando responden.' })));
+  if (S.cfg && S.cfg.ejemplo) {
+    out.push(h('div', { class: 'banner ej' }, h('div', { class: 'grow' }, h('b', { text: 'Datos de ejemplo. ' }),
+      'Los ocho proyectos son ficticios y sirven para probar la plataforma. Cuando el ITL apruebe su uso, la PMO los borra desde la pestaña Comité y carga los proyectos reales.')));
+  }
+  if (S.readOnly) {
+    out.push(h('div', { class: 'banner info' }, h('div', { class: 'grow' }, h('b', { text: 'Modo de lectura. ' }),
+      'Puede revisar todo, pero no editar. Si necesita completar una ficha, pida a la PMO acceso de edición.')));
+  }
+  return out;
+}
+function loading() {
+  return h('div', { class: 'stack', 'aria-busy': 'true' },
+    pageHead('', 'Cargando el comité…', 'Leyendo las fichas, los acuerdos y el historial.'),
+    h('div', { class: 'tiles' }, Array.from({ length: 6 }, () => h('div', { class: 'tile' }, h('div', { class: 'skel', style: 'width:40%;height:26px' }), h('div', { class: 'skel', style: 'width:70%' })))));
+}
+function viewFor(r) {
+  if (S.noConfig) return setupView();
+  if (S.needLogin) return loginView();
+  if (r.view === 'cuenta' && S.me) return cuentaView();
+  if (S.noDb) return guiaView(true);
+  if (!S.loaded.cfg || !S.loaded.proyectos) return loading();
+  switch (r.view) {
+    case 'pilar': return pilarView(r.arg || lastPilar() || 'DES');
+    case 'fichas': return fichasView();
+    case 'ficha': return fichaView(r.arg);
+    case 'acuerdos': return acuerdosView();
+    case 'historia': return historiaView(r.arg);
+    case 'comite': return comiteView();
+    case 'guia': return guiaView(false);
+    default: return tableroView();
+  }
+}
+
+/* ---------- data: Supabase (sesión con correo y contraseña, datos compartidos en la tabla docs, descargas locales) */
+const SB_URLS = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
+  'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'];
+const COLS = ['config', 'proyectos', 'acuerdos', 'historial', 'mensajes'];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let SB = null;
+
+function appConfig() {
+  const c = window.COMITE_CONFIG || {};
+  const url = String(c.supabaseUrl || '').trim().replace(/\/+$/, '');
+  const key = String(c.supabaseKey || '').trim();
+  const urlOk = /^https:\/\/[^\s/]+$/i.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(url);
+  if (!urlOk || /TU-PROYECTO/i.test(url) || key.length < 20 || /PEGUE/i.test(key)) return null;
+  return { url, key };
+}
+function loadSupabase() {
+  const ok = () => (window.supabase && typeof window.supabase.createClient === 'function' ? window.supabase : null);
+  if (ok()) return Promise.resolve(ok());
+  return SB_URLS.reduce((prev, url) => prev.then(x => x || new Promise(res => {
+    const s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = () => res(ok()); s.onerror = () => res(null);
+    document.head.append(s);
+  })), Promise.resolve(null));
+}
+function nombreDesdeCorreo(email) {
+  return String(email || '').split('@')[0].split(/[._-]+/).filter(Boolean)
+    .map(w => w.charAt(0).toLocaleUpperCase('es-CL') + w.slice(1)).join(' ');
+}
+/* Supabase answers { error, status }; the views expect errors with a code, as the old runtime gave them. */
+function sbErr(error, status) {
+  const msg = String((error && error.message) || '');
+  const code = String((error && error.code) || '');
+  const e = new Error(msg || 'Error de conexión');
+  if (['PGRST205', 'PGRST202', '42P01', '42883'].includes(code)) e.code = 'not_installed';
+  else if (code === '42501' || status === 403) e.code = 'permission_denied';
+  else if (status === 401 || code === 'PGRST301' || code === 'PGRST302' || /jwt/i.test(msg)) e.code = 'unauthenticated';
+  else if (code === 'P0002' || status === 404) e.code = 'not_found';
+  else if (code === '23514' || code === '54000') e.code = 'too_large';
+  else if (!status || status >= 500 || /fetch|network|load failed/i.test(msg)) e.code = 'unavailable';
+  else e.code = 'invalid_argument';
+  e.status = status;
+  return e;
+}
+const sameAt = (a, b) => a === b || (!!a && !!b && Date.parse(a) === Date.parse(b));
+
+/* A small document store over the docs table with the shape the views already use:
+   db.doc('col/id').onSnapshot|set|update|delete and db.collection('col').onSnapshot|doc(). */
+function crearBase(sb) {
+  const cache = new Map(COLS.map(c => [c, new Map()]));      // col -> Map(id -> { data, at, local })
+  const colSubs = new Map(COLS.map(c => [c, new Set()]));
+  const docSubs = new Map();                                  // 'col/id' -> Set(listener)
+  let loaded = false, loading = null, channel = null, rtOk = false, pollT = null, stopped = false;
+
+  const split = path => { const i = String(path).indexOf('/'); return i < 0 ? [String(path), ''] : [path.slice(0, i), path.slice(i + 1)]; };
+  const snapDoc = (col, id) => { const x = cache.get(col).get(id); return { id, exists: !!x, data: () => (x ? clone(x.data) : undefined) }; };
+  const snapCol = col => ({ docs: [...cache.get(col)].map(([id, x]) => ({ id, exists: true, data: () => clone(x.data) })) });
+  function emit(col, id) {
+    if (stopped) return;
+    for (const l of colSubs.get(col)) l.next(snapCol(col));
+    for (const [key, set] of docSubs) {
+      const [c, i] = split(key);
+      if (c === col && (id === undefined || id === i)) for (const l of set) l.next(snapDoc(c, i));
+    }
+  }
+  function put(col, id, data, at, local) {
+    const m = cache.get(col), x = m.get(id);
+    if (!local && x && x.at && at && Date.parse(at) < Date.parse(x.at)) return false;
+    m.set(id, { data: data && typeof data === 'object' ? data : {}, at: at || (x && x.at) || null, local: local ? Date.now() : (x && x.local) || 0 });
+    return true;
+  }
+  function fail(e) {
+    for (const set of [...colSubs.values(), ...docSubs.values()]) for (const l of set) if (l.onErr) l.onErr(e);
+  }
+  async function cargarTodo() {
+    const { data, error, status } = await sb.from('docs').select('col,id,data,actualizado');
+    if (error) throw sbErr(error, status);
+    for (const c of COLS) cache.set(c, new Map());
+    for (const r of data || []) if (cache.has(r.col)) put(r.col, r.id, r.data, r.actualizado, false);
+    loaded = true;
+    for (const c of COLS) emit(c);
+  }
+  async function traerUno(col, id) {
+    const { data, error } = await sb.from('docs').select('col,id,data,actualizado').eq('col', col).eq('id', id);
+    if (error || stopped) return;
+    if (data && data.length) { if (put(col, id, data[0].data, data[0].actualizado, false)) emit(col, id); }
+    else if (cache.get(col).has(id)) { cache.get(col).delete(id); emit(col, id); }
+  }
+  /* Cheap check: only dates travel; changed documents are fetched one collection at a time. */
+  async function revisar() {
+    if (!loaded || stopped) return;
+    const { data, error, status } = await sb.from('docs').select('col,id,actualizado');
+    if (error) { const e = sbErr(error, status); if (e.code === 'unauthenticated') sesionPerdida(); return; }
+    if (stopped) return;
+    const seen = new Set(), need = new Map();
+    for (const r of data || []) {
+      if (!cache.has(r.col)) continue;
+      seen.add(r.col + '/' + r.id);
+      const x = cache.get(r.col).get(r.id);
+      if (!x || !sameAt(x.at, r.actualizado)) { if (!need.has(r.col)) need.set(r.col, []); need.get(r.col).push(r.id); }
+    }
+    for (const c of COLS) {
+      let gone = false;
+      for (const [id, x] of [...cache.get(c)]) if (!seen.has(c + '/' + id) && Date.now() - (x.local || 0) > 15000) { cache.get(c).delete(id); gone = true; }
+      if (gone) emit(c);
+    }
+    for (const [c, ids] of need) {
+      for (let i = 0; i < ids.length; i += 40) {
+        const r = await sb.from('docs').select('col,id,data,actualizado').eq('col', c).in('id', ids.slice(i, i + 40));
+        if (r.error || stopped) return;
+        let changed = false;
+        for (const row of r.data || []) changed = put(c, row.id, row.data, row.actualizado, false) || changed;
+        if (changed) emit(c);
+      }
+    }
+  }
+  function onCambio(p) {
+    if (stopped || !loaded) return;
+    const row = (p && (p.eventType === 'DELETE' ? p.old : p.new)) || {};
+    if (!cache.has(row.col) || !row.id) { revisar().catch(() => {}); return; }
+    if (p.eventType === 'DELETE') { if (cache.get(row.col).delete(row.id)) emit(row.col, row.id); return; }
+    const partial = (p.errors && p.errors.length) || !row.data || typeof row.data !== 'object';
+    if (partial) traerUno(row.col, row.id).catch(() => {});
+    else if (put(row.col, row.id, row.data, row.actualizado, false)) emit(row.col, row.id);
+  }
+  function programar() {
+    clearTimeout(pollT);
+    if (stopped) return;
+    pollT = setTimeout(async () => {
+      if (document.visibilityState === 'visible') { try { await revisar(); } catch (e) { /* next round */ } }
+      programar();
+    }, rtOk ? 300000 : 45000);
+  }
+  function suscribir() {
+    try {
+      channel = sb.channel('comite-docs', { config: { postgres_changes_options: { wait: true } } })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, onCambio)
+        .subscribe(status => {
+          const ok = status === 'SUBSCRIBED';
+          if (ok && !rtOk) revisar().catch(() => {});
+          rtOk = ok; programar();
+        });
+    } catch (e) { rtOk = false; }
+    programar();
+  }
+  const alVolver = () => { if (document.visibilityState === 'visible') revisar().catch(() => {}); };
+  document.addEventListener('visibilitychange', alVolver);
+  function start() {
+    if (loading) return loading;
+    loading = (async () => {
+      let wait = 3000;
+      while (!stopped) {
+        try { await cargarTodo(); break; } catch (e) {
+          if (e.code === 'unauthenticated') { sesionPerdida(); return; }
+          fail(e);
+          if (e.code === 'not_installed') return;
+          await new Promise(r => setTimeout(r, wait));
+          wait = Math.min(wait * 2, 30000);
+        }
+      }
+      if (!stopped) suscribir();
+    })();
+    return loading;
+  }
+  function listener(set, l, first) {
+    set.add(l);
+    if (loaded) Promise.resolve().then(() => { if (set.has(l)) l.next(first()); }); else start();
+    return () => set.delete(l);
+  }
+  function ref(col, id) {
+    return {
+      id,
+      onSnapshot(next, onErr) {
+        const key = col + '/' + id;
+        if (!docSubs.has(key)) docSubs.set(key, new Set());
+        return listener(docSubs.get(key), { next, onErr }, () => snapDoc(col, id));
+      },
+      async set(data) {
+        const body = clone(data) || {};
+        const { data: rows, error, status } = await sb.from('docs').upsert({ col, id, data: body }, { onConflict: 'col,id' }).select('actualizado');
+        if (error) throw sbErr(error, status);
+        put(col, id, body, rows && rows[0] ? rows[0].actualizado : null, true); emit(col, id);
+      },
+      async update(patch) {
+        const { data: r, error, status } = await sb.rpc('doc_update', { p_col: col, p_id: id, p_patch: clone(patch) || {} });
+        if (error) throw sbErr(error, status);
+        if (r && r.data) { put(col, id, r.data, r.actualizado, true); emit(col, id); }
+      },
+      async delete() {
+        const { data: rows, error, status } = await sb.from('docs').delete().eq('col', col).eq('id', id).select('id');
+        if (error) throw sbErr(error, status);
+        if ((!rows || !rows.length) && S.canWrite !== true) throw Object.assign(new Error('Sin permiso'), { code: 'permission_denied' });
+        if (cache.get(col).delete(id)) emit(col, id);
+      },
+    };
+  }
+  const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  return {
+    doc(path) {
+      const [c, i] = split(path);
+      if (!cache.has(c) || !i) throw Object.assign(new Error('Ruta inválida: ' + path), { code: 'invalid_argument' });
+      return ref(c, i);
+    },
+    collection(col) {
+      if (!cache.has(col)) throw Object.assign(new Error('Colección inválida: ' + col), { code: 'invalid_argument' });
+      return {
+        onSnapshot: (next, onErr) => listener(colSubs.get(col), { next, onErr }, () => snapCol(col)),
+        doc: id => ref(col, id || nuevoId()),
+      };
+    },
+    revisar: () => revisar().catch(() => {}),
+    stop() {
+      stopped = true; clearTimeout(pollT);
+      document.removeEventListener('visibilitychange', alVolver);
+      if (channel) { try { sb.removeChannel(channel); } catch (e) { /* already closed */ } }
+    },
+  };
+}
+function crearUsuario(sb, u) {
+  let perfil = null;
+  return {
+    async me() {
+      const { data, error } = await sb.rpc('mi_perfil');
+      perfil = !error && data && typeof data === 'object' ? (Array.isArray(data) ? data[0] : data) : null;
+      const email = u.email || '';
+      return { id: u.id, email, name: (perfil && perfil.nombre) || nombreDesdeCorreo(email), rol: perfil ? perfil.rol : null, error: error ? sbErr(error) : null };
+    },
+    async can(what) { return what === 'data.write' && !!perfil && perfil.rol === 'editor'; },
+    async profiles(ids) {
+      const out = {};
+      const ok = [...new Set(ids)].filter(i => UUID_RE.test(i));
+      if (!ok.length) return out;
+      const { data } = await sb.from('perfiles').select('id,nombre').in('id', ok);
+      for (const r of data || []) out[r.id] = { name: r.nombre || '' };
+      return out;
+    },
+  };
+}
+const descargas = {
+  async save({ filename, data }) {
+    const blob = data instanceof Blob ? data : new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: filename, rel: 'noopener', style: 'display:none' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  },
+};
+
+function resetDatos() {
+  if (S.db && S.db.stop) S.db.stop();
+  Object.assign(S, { db: null, user: null, me: null, canWrite: null, readOnly: false, noDb: false, noDbMsg: '', slow: false, cfg: null,
+    forms: {}, raw: {}, confirm: null, drafts: {}, names: {}, open: {}, busy: false, cuenta: null });
+  for (const k of ['proyectos', 'acuerdos', 'historial', 'mensajes']) S[k].clear();
+  for (const k of Object.keys(S.loaded)) S.loaded[k] = false;
+}
+async function iniciar(u) {
+  S.user = crearUsuario(SB, u); S.dl = descargas;
+  S.me = { id: u.id, email: u.email || '', name: nombreDesdeCorreo(u.email) };
+  render();
+  for (let i = 0; i < 3; i++) {
+    try { S.me = await S.user.me(); } catch (e) { /* keep the name taken from the e-mail */ }
+    if (!(S.me && S.me.error && S.me.error.code === 'unavailable')) break;
+    await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+  }
+  if (S.uid !== u.id) return;
+  if (S.me && S.me.error && S.me.error.code === 'not_installed') { S.noDb = true; S.noDbMsg = 'install'; render(); return; }
+  try { S.canWrite = await S.user.can('data.write'); } catch (e) { S.canWrite = null; }
+  S.readOnly = S.canWrite !== true;
+  if (S.me && S.me.id) S.names[S.me.id] = S.me.name || '';
+  const db = S.db = crearBase(SB);
+  const onErr = e => {
+    if (e && e.code === 'not_installed') { S.noDb = true; S.noDbMsg = 'install'; }
+    else if (e && e.code === 'permission_denied') { S.noDb = true; S.noDbMsg = 'perm'; }
+    scheduleRender();
+  };
+  db.doc('config/main').onSnapshot(snap => { S.cfg = snap.exists ? snap.data() : null; S.loaded.cfg = true; S.noDb = false; scheduleRender(); }, onErr);
+  const listen = (path, map, key, after) => db.collection(path).onSnapshot(qs => {
+    map.clear();
+    for (const d of qs.docs) map.set(d.id, Object.assign({ id: d.id }, d.data()));
+    S.loaded[key] = true;
+    if (after) after();
+    scheduleRender();
+  }, onErr);
+  listen('proyectos', S.proyectos, 'proyectos', mergeDrafts);
+  listen('acuerdos', S.acuerdos, 'acuerdos');
+  listen('historial', S.historial, 'historial');
+  listen('mensajes', S.mensajes, 'mensajes');
+  setTimeout(() => { if (S.db === db && !allLoaded()) { S.slow = true; scheduleRender(); } }, 10000);
+  render();
+}
+function onSesion(ev, session) {
+  const u = session && session.user;
+  if (u) {
+    if (S.uid === u.id) return;                 // token refreshed or same person in another tab
+    if (S.uid) resetDatos();
+    S.uid = u.id; S.needLogin = false; S.loginForm = null;
+    iniciar(u);
+  } else {
+    if (!S.uid && S.needLogin) return;
+    resetDatos(); S.uid = null; S.needLogin = true; render();
+  }
+}
+let perdiendo = false;
+async function sesionPerdida() {
+  if (perdiendo || !SB) return;
+  perdiendo = true;
+  try {
+    const { data, error } = await SB.auth.refreshSession();
+    if (!error && data && data.session) { perdiendo = false; return; }
+  } catch (e) { /* fall through to sign-in */ }
+  try { await SB.auth.signOut({ scope: 'local' }); } catch (e) { /* offline: clear the view anyway */ }
+  perdiendo = false;
+  if (S.uid) { toast('Su sesión terminó. Ingrese de nuevo.'); onSesion('SIGNED_OUT', null); }
+}
+async function guardarPendientes() {
+  const ps = [];
+  for (const id of Object.keys(S.drafts)) { const d = S.drafts[id]; if (d.dirty.size) { clearTimeout(d.timer); ps.push(saveDraft(id)); } }
+  await Promise.all(ps);
+}
+async function salir() {
+  await guardarPendientes();
+  try { await SB.auth.signOut({ scope: 'local' }); } catch (e) { /* offline */ }
+  if (S.uid) onSesion('SIGNED_OUT', null);
+}
+async function boot() {
+  S.route = parseHash();
+  render();
+  const cfg = appConfig();
+  if (!cfg) { S.noConfig = true; render(); return; }
+  const lib = await loadSupabase();
+  if (!lib) { S.noDb = true; S.noDbMsg = 'red'; render(); return; }
+  SB = lib.createClient(cfg.url, cfg.key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'comite-itl-sesion' },
+  });
+  SB.auth.onAuthStateChange((ev, session) => { setTimeout(() => onSesion(ev, session), 0); });
+}
+
+/* ---------- acceso, cuenta y configuración */
+function mensajeLogin(e) {
+  const m = String((e && e.message) || '');
+  if (/invalid login credentials|invalid_credentials/i.test(m)) return 'El correo o la contraseña no coinciden. Revíselos e intente de nuevo.';
+  if (/not confirmed/i.test(m)) return 'Su cuenta aún no está activada. Pida a la PMO que la confirme.';
+  if (/rate limit|too many/i.test(m)) return 'Demasiados intentos seguidos. Espere unos minutos y vuelva a intentar.';
+  if (/fetch|network|load failed/i.test(m)) return 'No hay conexión con el servidor. Revise su internet e intente de nuevo.';
+  return 'No se pudo ingresar. ' + m;
+}
+function mensajeClave(e) {
+  const m = String((e && e.message) || '');
+  if (/different from the old|same password/i.test(m)) return 'La nueva contraseña debe ser distinta de la actual.';
+  if (/weak|at least|characters|should contain/i.test(m)) return 'La contraseña es muy débil: use al menos 8 caracteres, con letras y números.';
+  if (/reauth|nonce|recent/i.test(m)) return 'Por seguridad, cierre la sesión, vuelva a ingresar y cambie la contraseña de inmediato.';
+  return 'No se pudo cambiar la contraseña. ' + m;
+}
+function loginView() {
+  const f = S.loginForm || (S.loginForm = { email: '', pass: '', err: '', busy: false });
+  const entrar = async ev => {
+    ev.preventDefault();
+    if (f.busy) return;
+    const email = f.email.trim().toLowerCase();
+    if (!email || !f.pass) { f.err = 'Escriba su correo y su contraseña.'; render(); return; }
+    f.busy = true; f.err = ''; render();
+    let error = null;
+    try { ({ error } = await SB.auth.signInWithPassword({ email, password: f.pass })); } catch (e) { error = e; }
+    f.busy = false;
+    if (error) { f.err = mensajeLogin(error); render(); const p = $('#lg-pass'); if (p) p.select(); return; }
+    f.pass = '';
+  };
+  return h('div', { class: 'login-wrap' },
+    h('form', { class: 'card login', novalidate: true, onsubmit: entrar },
+      h('div', { class: 'card-b stack', style: 'gap:14px' },
+        h('div', null, h('div', { class: 'eyebrow', text: 'Acceso' }), h('h1', { text: 'Ingrese a la plataforma' }),
+          h('p', { class: 'lead', text: 'Use el correo y la contraseña que le entregó la PMO.' })),
+        h('div', { class: 'f' }, h('label', { for: 'lg-email', text: 'Correo' }),
+          h('input', { id: 'lg-email', class: 'in', type: 'email', autocomplete: 'username', inputmode: 'email', value: f.email,
+            oninput: e => { f.email = e.target.value; } })),
+        h('div', { class: 'f' }, h('label', { for: 'lg-pass', text: 'Contraseña' }),
+          h('input', { id: 'lg-pass', class: 'in', type: 'password', autocomplete: 'current-password', value: f.pass,
+            oninput: e => { f.pass = e.target.value; } })),
+        f.err ? h('p', { class: 'login-err', role: 'alert', text: f.err }) : null,
+        h('button', { class: 'btn', type: 'submit', id: 'lg-btn', disabled: f.busy }, f.busy ? 'Ingresando…' : 'Ingresar'),
+        h('p', { class: 'note', text: '¿Olvidó su contraseña o aún no tiene acceso? Escriba a la PMO: ella crea las cuentas y las restablece.' }))));
+}
+function cuentaView() {
+  const me = S.me || {};
+  const f = S.cuenta || (S.cuenta = { nombre: me.name || '', p1: '', p2: '', busyN: false, busyP: false });
+  const guardarNombre = async () => {
+    const nombre = f.nombre.trim().slice(0, 120);
+    if (!nombre) { toast('Escriba su nombre.'); return; }
+    f.busyN = true; render();
+    const { error } = await SB.from('perfiles').update({ nombre }).eq('id', S.uid);
+    f.busyN = false;
+    if (error) { toast('No se pudo guardar el nombre. Intente de nuevo.'); render(); return; }
+    S.me = Object.assign({}, S.me, { name: nombre }); S.names[S.uid] = nombre;
+    toast('Nombre guardado.'); render();
+  };
+  const cambiarClave = async () => {
+    if (f.p1.length < 8) { toast('La contraseña debe tener al menos 8 caracteres.'); return; }
+    if (f.p1 !== f.p2) { toast('Las dos contraseñas no coinciden.'); return; }
+    f.busyP = true; render();
+    let error = null;
+    try { ({ error } = await SB.auth.updateUser({ password: f.p1 })); } catch (e) { error = e; }
+    f.busyP = false;
+    if (error) { toast(mensajeClave(error)); render(); return; }
+    f.p1 = ''; f.p2 = '';
+    toast('Contraseña cambiada. Úsela la próxima vez que ingrese.'); render();
+  };
+  const pass = (id, label, k) => h('div', { class: 'f' }, h('label', { for: id, text: label }),
+    h('input', { id, class: 'in', type: 'password', autocomplete: 'new-password', value: f[k], oninput: e => { f[k] = e.target.value; } }));
+  return h('div', { class: 'stack' },
+    pageHead('Mi cuenta', me.name || 'Mi cuenta', me.email ? `Ingresó con ${me.email}.` : null),
+    h('div', { class: 'grid-2 even' },
+      card('Nombre visible', 'Aparece en «Última edición de…»', h('div', { class: 'stack', style: 'gap:10px' },
+        h('div', { class: 'f' }, h('label', { for: 'cu-nombre', text: 'Nombre y apellido' }),
+          h('input', { id: 'cu-nombre', class: 'in', type: 'text', maxlength: 120, autocomplete: 'name', value: f.nombre, oninput: e => { f.nombre = e.target.value; } })),
+        h('div', null, h('button', { class: 'btn', type: 'button', disabled: f.busyN, onclick: guardarNombre }, f.busyN ? 'Guardando…' : 'Guardar nombre')))),
+      card('Cambiar contraseña', 'Mínimo 8 caracteres', h('div', { class: 'stack', style: 'gap:10px' },
+        pass('cu-p1', 'Nueva contraseña', 'p1'), pass('cu-p2', 'Repita la nueva contraseña', 'p2'),
+        h('div', null, h('button', { class: 'btn', type: 'button', disabled: f.busyP, onclick: cambiarClave }, f.busyP ? 'Cambiando…' : 'Cambiar contraseña'))))),
+    card('Su acceso', null, h('div', { class: 'stack', style: 'gap:10px' },
+      h('p', { class: 'note', text: S.canWrite ? 'Tiene acceso de edición: puede completar fichas y acuerdos y usar la pestaña Comité.'
+        : 'Tiene acceso de lectura: puede revisar todo, pero no editar. Si necesita editar, pídalo a la PMO.' }),
+      h('div', { class: 'btn-row' }, h('a', { class: 'btn ghost', href: '#tablero', text: 'Volver al tablero' }),
+        h('button', { class: 'btn ghost', type: 'button', onclick: salir }, 'Cerrar sesión')))));
+}
+function setupView() {
+  return h('div', { class: 'stack' },
+    pageHead('Configuración', 'Falta conectar la base de datos', 'Esta copia de la plataforma todavía no sabe a qué proyecto de Supabase conectarse.'),
+    card('Qué hacer', null, h('ol', { class: 'note', style: 'margin:0;padding-left:20px;display:grid;gap:6px' },
+      h('li', { text: 'En Supabase, abra el proyecto y copie la Project URL y la Publishable key (botón Connect, o Settings > API Keys).' }),
+      h('li', { text: 'Escríbalas en el archivo config.js del repositorio y publique el cambio en GitHub.' }),
+      h('li', { text: 'Recargue esta página: aparecerá la pantalla de acceso.' }))));
+}
+
+/* APP: read views (tablero, pilares, fichas, acuerdos, historia, guía) */
+const ESTADO_COLOR = { 'VERDE': 'var(--verde)', 'AMARILLO': 'var(--amarillo)', 'ROJO': 'var(--rojo)', 'SIN DATOS': 'var(--gris)',
+  'REVISAR': 'var(--revisar)', 'NO APLICA': 'var(--line-2)' };
+
+function emptyState() {
+  return h('div', { class: 'stack' },
+    pageHead('', 'Todavía no hay proyectos', 'La PMO crea los proyectos y abre el primer comité desde la pestaña Comité. Después, cada JP completa su ficha.'),
+    editable() ? h('div', { class: 'btn-row' }, h('a', { class: 'btn', href: '#comite', text: 'Ir a la pestaña Comité' })) : null);
+}
+
+/* ---------- tablero */
+function tableroView() {
+  const c = cartera();
+  if (!c.filas.length) return emptyState();
+  const t = c.tiles;
+  const sinFechas = !(S.cfg && S.cfg.comite && S.cfg.corte);
+  return h('div', { class: 'stack' },
+    pageHead('Paso 4 de 6', 'Tablero del comité',
+      'Se arma solo con las fichas. La PMO lo revisa y lo envía dos días hábiles antes de la sesión.',
+      S.dl ? h('button', { class: 'btn ghost', type: 'button', id: 'btn-excel', disabled: S.busy, onclick: exportExcel },
+        S.busy ? 'Preparando el archivo…' : 'Descargar en Excel') : null),
+    sinFechas ? h('div', { class: 'banner info' }, h('div', { class: 'grow', text: 'Falta definir la fecha del comité y la fecha de corte. La PMO las escribe en la pestaña Comité.' })) : null,
+    h('div', { class: 'tiles' },
+      tile(t.proyectos, 'Proyectos', 'var(--ink)'), tile(t.verde, 'Verde', 'var(--verde)'),
+      tile(t.amarillo, 'Amarillo', 'var(--amarillo)'), tile(t.rojo, 'Rojo', 'var(--rojo)'),
+      tile(t.sinDatos, 'Sin datos o sin actualizar', 'var(--gris)'), tile(t.empeoraron, 'Empeoraron', 'var(--ink-2)'),
+      tile(t.piden, 'Piden decisión', 'var(--accent)'), tile(t.impactoAlto, 'Impacto alto si no se decide', 'var(--rojo)'),
+      tile(t.escalan, 'Se escalan', 'var(--accent-ink)'), tile(t.minutos, 'Minutos de agenda', 'var(--ink)'),
+      tile(t.vencidos, 'Acuerdos vencidos', 'var(--rojo)', t.vencidos > 0)),
+    h('div', { class: 'grid-2 tab-grid' },
+      h('div', { class: 'stack' }, agendaCard(c)),
+      h('div', { class: 'stack' }, saludCard(c), cambiosCard(c), regularizarCard(c))),
+    sesionCard(c.C));
+}
+function agendaCard(c) {
+  const C = c.C;
+  const body = c.agenda.length ? h('ol', { class: 'agenda' }, c.agenda.map(({ p, e }, i) => h('li', { class: 'ag' },
+    h('div', { class: 'ag-n', text: String(i + 1) }),
+    h('div', { style: 'min-width:0' },
+      h('div', { class: 'ag-top' }, h('span', { class: 'ag-name' }, link('#ficha-' + p.id, p.nombre)), chip(e.global), trend(e.tend)),
+      h('div', { class: 'inline small muted', style: 'margin-top:3px;gap:4px 14px' }, pilChip(p.pilar), p.jp ? h('span', { text: 'JP: ' + p.jp }) : null),
+      e.decShow ? h('div', { class: 'ag-dec' }, h('b', { text: 'Pide: ' }), e.decShow) : null,
+      e.imp ? h('div', { class: 'ag-imp ' + cx(e.imp) }, impChip(e.imp), h('span', { text: 'Si no se decide: ' + lowerFirst(e.corto) })) : null,
+      e.pide ? h('div', { class: 'ag-who' + (e.escala ? ' esc' : ''), text: e.escala ? 'Se escala al Comité Estratégico.' : 'Decide el Comité de Seguimiento.' }) : null))))
+    : h('p', { class: 'empty', text: 'No hay proyectos en rojo ni decisiones pendientes. La sesión puede dedicarse al panorama y a los acuerdos.' });
+  const pct = Math.min(100, C.bloqueDecisiones ? (c.minutos / C.bloqueDecisiones) * 100 : 0);
+  return h('section', { class: 'card' },
+    h('div', { class: 'card-h' }, h('h2', { text: 'Agenda de la sesión' }),
+      h('span', { class: 'hint', text: 'Primero los rojos, luego las decisiones; en cada grupo, el mayor impacto si no se decide.' })),
+    h('div', { class: 'card-b flush' }, body),
+    h('div', { class: 'timebar' },
+      h('b', { class: 'tnum', text: `${c.minutos} de ${C.bloqueDecisiones} minutos` }),
+      h('div', { class: 'meter' + (c.cabe ? '' : ' over'), role: 'img', 'aria-label': `${Math.round(pct)} % del bloque de decisiones` }, h('span', { style: `width:${pct}%` })),
+      h('span', { class: 'small', text: c.tiempoTxt })));
+}
+function saludCard(c) {
+  const num = (v, hot) => h('td', { class: 'c tnum', style: hot && v ? 'color:var(--rojo-ink);font-weight:700' : null, text: String(v) });
+  const dotTh = (color, label) => h('th', { class: 'c', title: label }, h('span', { class: 'dot', style: `background:${color}` }), h('span', { class: 'sr', text: label }));
+  const th = (label, title) => h('th', { class: 'c', title: title || label, text: label });
+  return card('Salud por pilar', null, h('div', { class: 'tw' }, h('table', { class: 't compact' },
+    h('thead', null, h('tr', null, h('th', { text: 'Pilar' }), th('Proy.', 'Proyectos'), dotTh('var(--verde)', 'Verde'), dotTh('var(--amarillo)', 'Amarillo'),
+      dotTh('var(--rojo)', 'Rojo'), dotTh('var(--gris)', 'Sin datos o sin actualizar'), th('Empeor.', 'Empeoraron'), th('Decis.', 'Piden decisión'),
+      th('Alto', 'Impacto alto si no se decide'), th('Min.', 'Minutos de agenda'))),
+    h('tbody', null, c.porPilar.map(pp => h('tr', null,
+      h('td', { class: 'nm' }, h('a', { href: '#pilar-' + pp.pilar.codigo }, pilChip(pp.pilar.codigo))),
+      num(pp.proyectos), num(pp.verde), num(pp.amarillo), num(pp.rojo, true), num(pp.sinDatos), num(pp.empeoraron),
+      num(pp.piden), num(pp.impactoAlto, true), num(pp.minutos)))))), { flush: true });
+}
+function cambiosCard(c) {
+  const body = c.cambios.length ? h('div', null, c.cambios.map(({ p, e }) => h('div', { style: 'padding:11px 16px;border-top:1px solid var(--line);display:grid;gap:5px' },
+    h('div', null, link('#ficha-' + p.id, p.nombre, 'plink')),
+    h('div', { class: 'inline', style: 'gap:6px 8px' }, chip(e.prev, { soft: true }), h('span', { class: 'muted', text: '→' }), chip(e.global), trend(e.tend)),
+    p.ficha && p.ficha.frase ? h('div', { class: 'small muted', text: p.ficha.frase }) : null)))
+    : h('p', { class: 'empty', text: 'No hay cambios de color respecto del comité anterior.' });
+  return card('Cambios desde el comité anterior', 'Primero los que empeoraron', body, { flush: true });
+}
+function regularizarCard(c) {
+  const body = c.regularizar.length ? h('div', null, c.regularizar.map(({ p, e }) => h('div', { style: 'padding:11px 16px;border-top:1px solid var(--line);display:grid;gap:4px' },
+    h('div', { class: 'inline', style: 'gap:6px 10px' }, link('#ficha-' + p.id, p.nombre, 'plink'), chip(e.global)),
+    h('div', { class: 'small', text: e.motivoReg + (p.jp ? ` (${p.jp})` : '') }))))
+    : h('p', { class: 'empty', text: 'Todas las fichas están completas y al día.' });
+  return card('Por regularizar', 'Se mencionan en el cierre', body, { flush: true });
+}
+function sesionCard(C) {
+  const B = [['0 a 10', 'Panorama', 'La PMO muestra los colores y los cambios. Los verdes se dan por revisados.', 'PMO/VMO'],
+    ['10 a 20', 'Acuerdos', 'Solo los vencidos o en riesgo; los cumplidos se cierran sin discusión.', 'PMO/VMO'],
+    [`20 a ${20 + C.bloqueDecisiones}`, 'Decisiones', `La agenda en su orden: ${C.minPorProyecto} minutos por proyecto, dos para la situación y el costo de no decidir, y el resto para decidir.`, 'Presentan el líder y el JP; decide el Comité'],
+    [`${20 + C.bloqueDecisiones} a ${C.duracion}`, 'Cierre', 'Se leen los acuerdos, los escalamientos y lo que queda por regularizar.', 'Director PMO']];
+  return card(`Cómo se usan los ${C.duracion} minutos`, null, h('div', { class: 'blocks' }, B.map(([m, n, d, w], i) => h('div', { class: 'blk' + (i === 2 ? ' main' : '') },
+    h('span', { class: 'm', text: m + ' min' }), h('span', { class: 'n', text: n }), h('span', { class: 'small', text: d }),
+    h('span', { class: 'small muted', text: w })))));
+}
+
+/* ---------- pilares */
+function pilarView(code) {
+  const pils = pilaresLista(S.cfg);
+  const pl = pils.find(x => x.codigo === code) || pils[0];
+  const c = cartera();
+  const pp = c.porPilar.find(x => x.pilar.codigo === pl.codigo) || { filas: [] };
+  const lider = (pp.filas.find(x => x.p.lider) || { p: {} }).p.lider || '';
+  return h('div', { class: 'stack' },
+    h('nav', { class: 'pill-nav', 'aria-label': 'Pilares' }, pils.map(x => h('a', { href: '#pilar-' + x.codigo, 'aria-current': x.codigo === pl.codigo ? 'page' : null },
+      h('span', { class: 'dot', style: `background:${x.color}` }), x.nombre))),
+    pageHead('Paso 3 de 6', 'Pilar ' + pl.nombre, `${lider ? lider + ' revisa' : 'El líder revisa'} con sus JP las fichas del pilar y llega a la sesión con el análisis listo y un mensaje para el Comité.`),
+    h('div', { class: 'tiles' }, tile(pp.proyectos || 0, 'Proyectos', 'var(--ink)'), tile(pp.verde || 0, 'Verde', 'var(--verde)'),
+      tile(pp.amarillo || 0, 'Amarillo', 'var(--amarillo)'), tile(pp.rojo || 0, 'Rojo', 'var(--rojo)'),
+      tile(pp.sinDatos || 0, 'Sin datos', 'var(--gris)'), tile(pp.empeoraron || 0, 'Empeoraron', 'var(--ink-2)'),
+      tile(pp.piden || 0, 'Piden decisión', 'var(--accent)'), tile(pp.impactoAlto || 0, 'Impacto alto', 'var(--rojo)')),
+    mensajeCard(pl),
+    pp.filas.length ? proyectosPilarCard(pp) : card('Los proyectos del pilar', null, h('p', { class: 'empty', text: 'Este pilar todavía no tiene proyectos.' })),
+    pp.filas.length ? evolucionCard(pp) : null,
+    card('Cómo revisar el pilar antes del comité', null, h('ol', { class: 'stack', style: 'margin:0;padding-left:20px;gap:6px' },
+      ['Abra cada ficha con su JP y confirme que tiene la fecha de corte del mes; si no, el proyecto aparece como «sin actualizar».',
+        'Lea la frase de cada proyecto y revise que se entienda junto con sus colores.',
+        'Confirme que cada decisión trae alternativas, una recomendación y su impacto si no se toma.',
+        'Escriba arriba su mensaje para el Comité: qué necesita el pilar como conjunto.'].map(t => h('li', { text: t })))));
+}
+function formMsg(code) {
+  const doc = S.mensajes.get(code);
+  const cur = doc && S.cfg && doc.comite === S.cfg.comite ? (doc.texto || '') : '';
+  let f = S.forms['msg-' + code];
+  if (!f || (f.texto === f.base && f.base !== cur)) f = S.forms['msg-' + code] = { texto: cur, base: cur };
+  return f;
+}
+function mensajeCard(pl) {
+  const f = formMsg(pl.codigo);
+  const doc = S.mensajes.get(pl.codigo);
+  const viejo = doc && S.cfg && doc.comite !== S.cfg.comite && doc.texto ? doc : null;
+  const vigente = doc && S.cfg && doc.comite === S.cfg.comite ? doc : null;
+  const id = 'msg-' + pl.codigo;
+  return card('Mensaje del líder para el Comité', 'Qué necesita el pilar, en dos o tres líneas', h('div', { class: 'stack', style: 'gap:10px' },
+    h('textarea', { id, class: 'in', rows: 3, value: f.texto, disabled: !editable(), 'aria-label': 'Mensaje del líder',
+      placeholder: 'Por ejemplo: Gamma necesita al especialista compartido que Theta puede liberar.',
+      oninput: e => { f.texto = e.target.value; const b = document.getElementById('btn-' + id); if (b) b.disabled = f.texto === f.base; } }),
+    viejo ? h('p', { class: 'note', text: `Mensaje del comité del ${dmy(viejo.comite)}: «${viejo.texto}»` }) : null,
+    h('div', { class: 'btn-row' },
+      editable() ? h('button', { class: 'btn sm', type: 'button', id: 'btn-' + id, disabled: f.texto === f.base, onclick: async () => {
+        const texto = f.texto.trim();
+        const ok = await write(() => S.db.doc('mensajes/' + pl.codigo).set({ texto, comite: (S.cfg && S.cfg.comite) || null, actualizado: stamp() }), 'Mensaje guardado.');
+        if (ok) { f.base = texto; f.texto = texto; scheduleRender(); }
+      } }, 'Guardar mensaje') : null,
+      vigente ? h('span', { class: 'small muted', text: editadoTxt(vigente.actualizado, vigente.ejemplo) }) : null)));
+}
+function dimChips(e) { return h('td', null, dimTags(e.dims.map(x => x.estado))); }
+function proyectosPilarCard(pp) {
+  const head = h('thead', null, h('tr', null, h('th', { text: 'Proyecto' }), h('th', { text: 'Dimensiones' }),
+    h('th', { text: 'Estado global' }), h('th', { class: 'r', text: 'Índice' }),
+    h('th', { text: 'El proyecto en una frase' }), h('th', { text: 'Decisión que pide' }), h('th', { text: 'Si no se decide' })));
+  const rows = pp.filas.map(({ p, e }) => h('tr', null,
+    h('td', { class: 'nm minw-160' }, link('#ficha-' + p.id, p.nombre), h('div', { class: 'small muted', text: p.jp || '' })),
+    dimChips(e), h('td', null, h('div', { style: 'display:grid;gap:4px;justify-items:start' }, chip(e.global), trend(e.tend))),
+    h('td', { class: 'r tnum', text: indiceTxt(e.indice) }),
+    h('td', { class: 'minw-200', text: (p.ficha && p.ficha.frase) || '' }),
+    h('td', { class: 'minw-160', text: e.decShow || '' }),
+    h('td', { class: 'minw-220' }, e.imp ? h('div', { class: 'inline', style: 'align-items:flex-start' }, impChip(e.imp), h('span', { class: 'small', text: e.corto })) : '')));
+  const table = h('div', { class: 'tw' }, h('table', { class: 't' }, head, h('tbody', null, rows)));
+  return card('Los proyectos del pilar en este comité', null, h('div', null, table, dimLegend()), { flush: true });
+}
+function comitesAnteriores(n) {
+  const comite = S.cfg && S.cfg.comite;
+  return historialArr().map(x => x.fecha).filter(f => isoOk(f) && (!comite || f < comite)).sort().slice(-n);
+}
+function evolucionCard(pp) {
+  const fechas = comitesAnteriores(6);
+  return card('Evolución comité a comité', 'Estado global de cada proyecto', h('div', { class: 'tw' }, h('table', { class: 't' },
+    h('thead', null, h('tr', null, h('th', { text: 'Proyecto' }), fechas.map(f => h('th', { class: 'c', text: mesCorto(f) })),
+      h('th', { class: 'c', text: 'Este comité' }), h('th', { text: 'Lo que pidió en el comité anterior' }))),
+    h('tbody', null, pp.filas.map(({ p, e }) => h('tr', null,
+      h('td', { class: 'nm minw-180' }, link('#historia-' + p.id, p.nombre)),
+      fechas.map(f => { const s = (S.historial.get(f) || {}).proyectos; const x = s && s[p.id]; return h('td', { class: 'c' }, x ? chip(x.global, { soft: true }) : h('span', { class: 'muted', text: '—' })); }),
+      h('td', { class: 'c' }, chip(e.global)),
+      h('td', { class: 'minw-240', text: !e.anterior ? 'Sin registro anterior' : ((e.anterior.snap.decisiones || [])[0] || {}).que || 'No pidió decisiones' })))))),
+    { flush: true });
+}
+
+/* ---------- lista de fichas */
+function fichasView() {
+  const c = cartera();
+  if (!c.filas.length) return emptyState();
+  const pils = pilaresLista(S.cfg);
+  const filtro = S.fichaFiltro;
+  const cfg = S.cfg || {};
+  return h('div', { class: 'stack' },
+    pageHead('Paso 2 de 6', 'Fichas de proyecto',
+      'Cada JP actualiza la ficha de su proyecto hasta cinco días hábiles antes del comité. Los colores, el impacto y la frase para el Comité se calculan solos.',
+      editable() ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.open.nuevoProyecto = true; go('comite'); } }, 'Nuevo proyecto') : null),
+    h('div', { class: 'inline', style: 'justify-content:space-between' },
+      h('nav', { class: 'pill-nav', 'aria-label': 'Filtrar por pilar' },
+        [['todas', 'Todas', null]].concat(pils.map(x => [x.codigo, x.nombre, x.color])).map(([k, n, col]) => h('a', {
+          href: '#fichas', 'aria-current': filtro === k ? 'page' : null,
+          onclick: ev => { ev.preventDefault(); S.fichaFiltro = k; render(); } }, col ? h('span', { class: 'dot', style: `background:${col}` }) : null, n))),
+      cfg.corte ? h('span', { class: 'small muted', text: `${c.alDia} de ${c.filas.length} fichas tienen el corte del ${dmy(cfg.corte)}.` }) : null),
+    h('div', { class: filtro === 'todas' ? 'pboard' : 'stack' }, pils.filter(x => filtro === 'todas' || filtro === x.codigo).map(pl => {
+      const fs = c.filas.filter(x => x.p.pilar === pl.codigo);
+      if (!fs.length && filtro === 'todas') return h('section', { class: 'pcol' }, h('h2', { class: 'pcol-h' }, pilChip(pl.codigo)), h('p', { class: 'note muted', text: 'Sin proyectos.' }));
+      return h('section', { class: 'pcol' }, h('h2', { class: 'pcol-h' }, pilChip(pl.codigo), h('span', { class: 'muted small', text: String(fs.length) })),
+        h('div', { class: filtro === 'todas' ? 'pcol-list' : 'plist' }, fs.map(({ p, e }) => h('a', { class: 'pcard', href: '#ficha-' + p.id },
+          h('div', { class: 'row' }, h('span', { class: 'nm', text: p.nombre }), chip(e.global)),
+          h('div', { class: 'inline small muted', style: 'gap:4px 14px' }, h('span', { text: p.codigo || p.id }), p.jp ? h('span', { text: 'JP: ' + p.jp }) : null),
+          h('div', { class: 'row' },
+            h('span', { class: 'minirow', 'aria-label': 'Colores de las seis dimensiones' }, e.dims.map((r, i) => h('span', { class: 'dot', title: `${DIMS[i].corto}: ${r.estado}`, style: `background:${ESTADO_COLOR[r.estado] || 'var(--line-2)'}` }))),
+            h('span', { class: 'small', style: e.actualizada ? 'color:var(--verde-ink)' : 'color:var(--rojo-ink);font-weight:600',
+              text: e.actualizada ? `Al día: corte ${dmy((p.ficha || {}).corte)}` : `Sin actualizar${(p.ficha || {}).corte ? ': corte ' + dmy(p.ficha.corte) : ''}` })),
+          e.pide ? h('div', { class: 'small', text: e.pideTxt + '.' }) : null,
+          h('div', { class: 'small muted', text: editadoTxt(p.actualizado, p.ejemplo) })))));
+    })));
+}
+
+/* ---------- acuerdos */
+function acuerdoFilas() {
+  const comite = S.cfg && S.cfg.comite;
+  return acuerdosArr().slice().sort((a, b) => String(a.comite || '').localeCompare(String(b.comite || '')) ||
+    String(a.plazo || '').localeCompare(String(b.plazo || '')) || String(a.texto || '').localeCompare(String(b.texto || ''), 'es'))
+    .map((a, i) => ({ a, n: i + 1, sit: situacionAcuerdo(a, comite), p: S.proyectos.get(a.proyecto) }));
+}
+function acuerdosView() {
+  const filas = acuerdoFilas();
+  const F = { abiertos: x => x.sit === 'En plazo' || x.sit === 'VENCIDO', vencidos: x => x.sit === 'VENCIDO',
+    cumplidos: x => x.sit === 'Cumplido' || x.sit === 'Cancelado', todos: () => true };
+  const lab = { abiertos: 'Abiertos', vencidos: 'Vencidos', cumplidos: 'Cerrados', todos: 'Todos' };
+  const vis = filas.filter(F[S.acuFiltro] || F.abiertos);
+  return h('div', { class: 'stack' },
+    pageHead('Paso 6 de 6', 'Acuerdos',
+      'Cada acuerdo lleva responsable, plazo y evidencia. Si vence el plazo sin cumplirse, aparece como vencido el día del comité.',
+      editable() ? h('button', { class: 'btn', type: 'button', onclick: () => { S.open.nuevoAcuerdo = !S.open.nuevoAcuerdo; render(); } }, S.open.nuevoAcuerdo ? 'Cerrar formulario' : 'Nuevo acuerdo') : null),
+    S.open.nuevoAcuerdo && editable() ? acuerdoForm(null) : null,
+    h('nav', { class: 'pill-nav', 'aria-label': 'Filtrar acuerdos' }, Object.keys(F).map(k => h('a', {
+      href: '#acuerdos', 'aria-current': S.acuFiltro === k ? 'page' : null, onclick: ev => { ev.preventDefault(); S.acuFiltro = k; render(); } },
+      `${lab[k]} (${filas.filter(F[k]).length})`))),
+    card(null, null, vis.length ? h('div', { class: 'tw' }, h('table', { class: 't' },
+      h('thead', null, h('tr', null, ['N°', 'Comité', 'Proyecto', 'Acuerdo o decisión', 'Responsable', 'Plazo', 'Evidencia', 'Estado', 'Situación', '']
+        .map((x, i) => h('th', { class: [0, 1, 5, 8].includes(i) ? 'c' : null, text: x })))),
+      h('tbody', null, vis.map(x => S.open.editAcuerdo === x.a.id && editable() ? h('tr', null, h('td', { colspan: 10 }, acuerdoForm(x.a))) : acuerdoFila(x)))))
+      : h('p', { class: 'empty', text: filas.length ? 'No hay acuerdos con este filtro.' : 'Todavía no hay acuerdos. Se registran después de cada sesión.' }), { flush: true }));
+}
+function acuerdoFila(x) {
+  const a = x.a;
+  return h('tr', null,
+    h('td', { class: 'c tnum', text: String(x.n) }), h('td', { class: 'c tnum nw', text: dmy(a.comite) }),
+    h('td', { class: 'minw-180' }, x.p ? h('div', { class: 'nm' }, link('#historia-' + x.p.id, x.p.nombre)) : h('span', { class: 'muted', text: a.proyecto || '—' }),
+      x.p ? h('div', null, pilChip(x.p.pilar)) : null),
+    h('td', { class: 'minw-240', text: a.texto || '' }), h('td', { text: a.responsable || '' }),
+    h('td', { class: 'c tnum nw', text: dmy(a.plazo) }), h('td', { class: 'minw-180', text: a.evidencia || '' }),
+    h('td', null, editable() ? h('select', { id: 'est-' + a.id, class: 'in', style: 'min-width:120px', value: a.estado || 'En curso', 'aria-label': 'Estado',
+      onchange: ev => write(() => S.db.doc('acuerdos/' + a.id).update({ estado: ev.target.value, actualizado: stamp() }), 'Estado actualizado.') },
+      ['En curso', 'Cumplido', 'Cancelado'].map(o => h('option', { value: o, text: o }))) : (a.estado || 'En curso')),
+    h('td', { class: 'c' }, chip(x.sit)),
+    h('td', null, editable() ? h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { S.open.editAcuerdo = a.id; S.forms.acu = null; render(); } }, 'Editar') : null));
+}
+function acuerdoForm(a) {
+  const key = a ? 'acu' : 'acuNuevo';
+  if (!S.forms[key] || (a && S.forms[key].id !== a.id)) {
+    S.forms[key] = a ? { id: a.id, comite: a.comite || '', proyecto: a.proyecto || '', texto: a.texto || '', responsable: a.responsable || '', plazo: a.plazo || '', evidencia: a.evidencia || '', estado: a.estado || 'En curso' }
+      : { comite: (S.cfg && S.cfg.comite) || '', proyecto: '', texto: '', responsable: '', plazo: '', evidencia: '', estado: 'En curso' };
+  }
+  const f = S.forms[key];
+  const pre = a ? 'ea-' : 'na-';
+  const bind = (k, type) => ({ id: pre + k, class: 'in', type: type || 'text', value: f[k] || '', oninput: ev => { f[k] = ev.target.value; } });
+  const lista = ordenarProyectos(proyectosArr().filter(p => p.activo !== false || p.id === f.proyecto), S.cfg);
+  const guardar = async () => {
+    if (!f.texto.trim()) { toast('Escriba el acuerdo antes de guardarlo.'); return; }
+    const body = { comite: f.comite || null, proyecto: f.proyecto || '', texto: f.texto.trim(), responsable: f.responsable.trim(), plazo: f.plazo || null,
+      evidencia: f.evidencia.trim(), estado: f.estado || 'En curso', actualizado: stamp() };
+    const ok = a ? await write(() => S.db.doc('acuerdos/' + a.id).update(body), 'Acuerdo actualizado.')
+      : await write(() => S.db.collection('acuerdos').doc().set(body), 'Acuerdo agregado.');
+    if (ok) { S.forms[key] = null; if (a) S.open.editAcuerdo = null; else S.open.nuevoAcuerdo = false; render(); }
+  };
+  const confirmKey = a ? 'del-acu-' + a.id : '';
+  return h('div', { class: a ? 'stack' : 'card', style: a ? 'gap:12px;padding:6px 0' : null },
+    h('div', { class: a ? '' : 'card-b stack', style: 'gap:12px' },
+      a ? null : h('h2', { text: 'Nuevo acuerdo' }),
+      h('div', { class: 'fgrid' },
+        h('div', { class: 'f' }, h('label', { for: pre + 'comite', text: 'Fecha del comité' }), h('input', bind('comite', 'date'))),
+        h('div', { class: 'f' }, h('label', { for: pre + 'proyecto', text: 'Proyecto' }),
+          h('select', Object.assign(bind('proyecto'), { type: null, onchange: ev => { f.proyecto = ev.target.value; }, oninput: null }),
+            h('option', { value: '', text: 'Elija el proyecto…' }), lista.map(p => h('option', { value: p.id, text: `${pilarDe(p.pilar).nombre}: ${p.nombre}` })))),
+        h('div', { class: 'f' }, h('label', { for: pre + 'responsable', text: 'Responsable' }), h('input', bind('responsable'))),
+        h('div', { class: 'f' }, h('label', { for: pre + 'plazo', text: 'Plazo' }), h('input', bind('plazo', 'date')))),
+      h('div', { class: 'fgrid c2' },
+        h('div', { class: 'f' }, h('label', { for: pre + 'texto', text: 'Acuerdo o decisión' }), h('textarea', Object.assign(bind('texto'), { type: null, rows: 2 }))),
+        h('div', { class: 'f' }, h('label', { for: pre + 'evidencia', text: 'Evidencia de cumplimiento' }), h('textarea', Object.assign(bind('evidencia'), { type: null, rows: 2 })))),
+      h('div', { class: 'f', style: 'max-width:220px' }, h('label', { for: pre + 'estado', text: 'Estado' }),
+        h('select', Object.assign(bind('estado'), { type: null, onchange: ev => { f.estado = ev.target.value; }, oninput: null }), ['En curso', 'Cumplido', 'Cancelado'].map(o => h('option', { value: o, text: o })))),
+      S.confirm === confirmKey && a ? h('div', { class: 'confirm' }, '¿Borrar este acuerdo? No se puede deshacer.',
+        h('button', { class: 'btn danger sm', type: 'button', onclick: async () => { const ok = await write(() => S.db.doc('acuerdos/' + a.id).delete(), 'Acuerdo borrado.'); if (ok) { S.confirm = null; S.open.editAcuerdo = null; render(); } } }, 'Sí, borrar'),
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { S.confirm = null; render(); } }, 'Cancelar')) : null,
+      h('div', { class: 'btn-row' },
+        h('button', { class: 'btn', type: 'button', onclick: guardar }, a ? 'Guardar cambios' : 'Agregar acuerdo'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.forms[key] = null; if (a) S.open.editAcuerdo = null; else S.open.nuevoAcuerdo = false; render(); } }, 'Cancelar'),
+        a ? h('button', { class: 'btn link', type: 'button', style: 'margin-left:auto;color:var(--rojo-ink)', onclick: () => { S.confirm = confirmKey; render(); } }, 'Borrar acuerdo') : null)));
+}
+
+/* ---------- historia del proyecto */
+function historiaView(pid) {
+  const lista = ordenarProyectos(proyectosArr(), S.cfg);
+  if (!lista.length) return emptyState();
+  const p = S.proyectos.get(pid) || lista[0];
+  const cfg = S.cfg || {};
+  const filas = historialArr().filter(x => x.proyectos && x.proyectos[p.id]).sort((a, b) => a.fecha < b.fecha ? -1 : 1)
+    .map(x => ({ fecha: x.fecha, s: x.proyectos[p.id], live: false }));
+  if (cfg.comite && !S.historial.has(cfg.comite) && p.activo !== false) {
+    const e = evaluarProyecto(p, cfg, historialArr());
+    filas.push({ fecha: cfg.comite, live: true, s: fotoProyecto(p, e) });
+  }
+  const acus = acuerdoFilas().filter(x => x.a.proyecto === p.id);
+  return h('div', { class: 'stack' },
+    pageHead('Historial', 'Historia del proyecto', 'Elija un proyecto para ver cómo llegó a cada comité. Los datos salen del historial y de la ficha del mes.'),
+    h('div', { class: 'inline' },
+      h('label', { class: 'lbl', for: 'hist-sel', text: 'Proyecto' }),
+      h('select', { id: 'hist-sel', class: 'in', style: 'max-width:440px', value: p.id, onchange: ev => go('historia-' + ev.target.value) },
+        lista.map(x => h('option', { value: x.id, text: `${pilarDe(x.pilar).nombre}: ${x.nombre}${x.activo === false ? ' (archivado)' : ''}` }))),
+      h('a', { class: 'btn ghost sm', href: '#ficha-' + p.id, text: 'Abrir la ficha' })),
+    h('dl', { class: 'kv' }, h('dt', { text: 'Pilar' }), h('dd', null, pilChip(p.pilar)), h('dt', { text: 'JP ITL' }), h('dd', { text: p.jp || '—' }),
+      h('dt', { text: 'Líder de pilar' }), h('dd', { text: p.lider || '—' }), h('dt', { text: 'Código' }), h('dd', { text: p.codigo || p.id })),
+    card('El proyecto comité a comité', 'La fila sombreada es el comité en preparación', filas.length ? historiaTabla(filas)
+      : h('p', { class: 'empty', text: 'Este proyecto todavía no tiene comités registrados.' }), { flush: true }),
+    card('Acuerdos del proyecto', null, acus.length ? h('div', { class: 'tw' }, h('table', { class: 't' },
+      h('thead', null, h('tr', null, ['Comité', 'Acuerdo o decisión', 'Responsable', 'Plazo', 'Evidencia', 'Estado', 'Situación'].map((x, i) => h('th', { class: [0, 3, 6].includes(i) ? 'c' : null, text: x })))),
+      h('tbody', null, acus.map(x => h('tr', null, h('td', { class: 'c tnum nw', text: dmy(x.a.comite) }), h('td', { class: 'minw-240', text: x.a.texto || '' }),
+        h('td', { text: x.a.responsable || '' }), h('td', { class: 'c tnum nw', text: dmy(x.a.plazo) }), h('td', { class: 'minw-180', text: x.a.evidencia || '' }),
+        h('td', { text: x.a.estado || 'En curso' }), h('td', { class: 'c' }, chip(x.sit)))))))
+      : h('p', { class: 'empty', text: 'Este proyecto no tiene acuerdos registrados.' }), { flush: true }));
+}
+
+function historiaTabla(filas) {
+  const head = h('thead', null, h('tr', null, ['Comité', 'Estado global', 'Dimensiones', 'Índice', 'El proyecto en una frase', 'Cuello de botella principal',
+    'Decisión que pidió', 'Impacto si no se decidía', 'Próximo hito'].map((x, i) => h('th', { class: i === 1 ? 'c' : i === 3 ? 'r' : null, text: x }))));
+  const rows = filas.map(({ fecha, s, live }) => h('tr', { class: live ? 'live' : null },
+    h('td', { class: 'tnum', style: 'white-space:nowrap' }, h('b', { text: dmy(fecha) }), live ? h('div', { class: 'small', style: 'color:var(--accent-ink)', text: 'en preparación' }) : null),
+    h('td', { class: 'c' }, chip(s.global)),
+    h('td', null, dimTags(DIMS.map(d => (s.dims || {})[d.key]))),
+    h('td', { class: 'r tnum', text: indiceTxt(s.indice) }),
+    h('td', { class: 'minw-240', text: s.frase || '' }),
+    h('td', { class: 'minw-180', text: (s.cuellos || [])[0] || '' }),
+    h('td', { class: 'minw-180', text: ((s.decisiones || [])[0] || {}).que || '' }),
+    h('td', { class: 'minw-240' }, s.imp ? h('div', { class: 'inline', style: 'align-items:flex-start' }, impChip(s.imp), h('span', { class: 'small', text: s.impTxt || '' })) : ''),
+    h('td', { class: 'minw-180' }, s.hito || '', s.hitoFecha ? h('div', { class: 'small muted', text: dmy(s.hitoFecha) }) : null)));
+  return h('div', null, h('div', { class: 'tw' }, h('table', { class: 't' }, head, h('tbody', null, rows))), dimLegend());
+}
+
+/* ---------- guía */
+function guiaView(offline) {
+  const C = criterios(S.cfg);
+  const pasos = [
+    ['1.er día hábil', 'PMO/VMO', 'Abre el mes', 'Escribe la fecha del comité y la fecha de corte en la pestaña Comité. Desde ese momento, las fichas que no tengan ese corte aparecen como «sin actualizar».', '#comite'],
+    ['Hasta C − 5', 'JP ITL', 'Actualiza la ficha', 'Confirma el corte y escribe los datos del mes, la frase, los cuellos de botella, las decisiones y lo que cuesta no tomarlas. La ficha se guarda sola.', '#fichas'],
+    ['Hasta C − 3', 'Líder de pilar', 'Revisa su pilar', 'Revisa con sus JP las fichas del pilar y escribe su mensaje para el Comité.', '#pilar-' + (lastPilar() || 'DES')],
+    ['C − 2', 'PMO/VMO', 'Revisa el tablero', 'Comprueba que no falten fichas ni datos y avisa que el tablero está listo. La agenda se arma sola.', '#tablero'],
+    ['Día C', 'Comité', 'Sesiona 60 minutos', 'Panorama, acuerdos vencidos, decisiones en el orden de la agenda y cierre. Cinco minutos por proyecto.', '#tablero'],
+    ['Hasta C + 2', 'PMO/VMO', 'Registra y cierra', 'Registra los acuerdos y cierra el comité con un botón: la foto del mes queda en el historial.', '#acuerdos']];
+  return h('div', { class: 'stack' },
+    pageHead('Guía', 'Cómo funciona el Comité', 'Seis pasos al mes. C es el día del comité y los plazos se cuentan en días hábiles. La plataforma reemplaza al Excel: las fichas, el tablero y el historial se guardan solos.'),
+    h('div', { class: 'steps' }, pasos.map(([when, who, what, det, href], i) => h('div', { class: 'step-c' },
+      h('span', { class: 'n', text: String(i + 1) }),
+      h('div', { class: 'stack', style: 'gap:3px' }, h('span', { class: 'inline', style: 'gap:4px 12px' }, h('span', { class: 'when', text: when }), h('span', { class: 'small muted', text: who })), h('h3', { text: what }),
+        h('p', { class: 'note', text: det }), offline ? null : h('a', { href, class: 'small', text: 'Ir a esta parte' }))))),
+    h('div', { class: 'grid-2' },
+      card('Cómo se calcula el semáforo', null, h('div', { class: 'stack', style: 'gap:8px' },
+        h('p', { class: 'note', text: `El alcance es verde con el ${fmtPct(C.alcance.verde)} de los entregables aceptados y amarillo desde el ${fmtPct(C.alcance.amarillo)}. El plazo es verde sin atraso y amarillo hasta ${C.plazo.amarillo} días. El costo es verde sin sobrecosto y amarillo hasta el ${fmtPct(C.costo.amarillo)}. Los bloqueos y los riesgos son verdes si no hay ninguno y amarillos si todos tienen solución o respuesta. Los acuerdos son verdes con el ${fmtPct(C.acuerdos.verde)} cumplido y amarillos desde el ${fmtPct(C.acuerdos.amarillo)}. Todo lo demás es rojo.` }),
+        h('ul', { class: 'note', style: 'margin:0;padding-left:18px;display:grid;gap:4px' },
+          h('li', null, h('b', { text: 'Un rojo manda: ' }), 'basta una dimensión en rojo, o una alerta crítica, para que el proyecto quede en rojo.'),
+          h('li', null, h('b', { text: 'Sin datos no es verde: ' }), 'si falta un dato, el proyecto queda «sin datos» y pasa a la lista por regularizar.'),
+          h('li', null, h('b', { text: 'Sin actualizar no entra: ' }), 'si la ficha no tiene el corte del mes, el proyecto no entra a la agenda.'),
+          h('li', null, h('b', { text: 'El índice no reemplaza al color: ' }), 'verde vale 2 puntos, amarillo 1 y rojo 0; el índice sirve para seguir la evolución.')))),
+      card('Impacto si no se decide', null, h('div', { class: 'stack', style: 'gap:8px' },
+        h('p', { class: 'note', text: 'Cada decisión trae lo que cuesta no tomarla: días de atraso, costo adicional, hitos en riesgo, qué se arriesga y cómo se nota. El nivel se calcula solo.' }),
+        h('dl', { class: 'kv' },
+          h('dt', null, impChip('ALTO')), h('dd', { class: 'note', text: `Más de ${C.impactoAlto.dias} días, más del ${fmtPct(C.impactoAlto.pct)} del presupuesto o algo marcado como crítico.` }),
+          h('dt', null, impChip('MEDIO')), h('dd', { class: 'note', text: 'Algún atraso, costo, hito en riesgo o algo que se arriesga, sin llegar a alto.' }),
+          h('dt', null, impChip('BAJO')), h('dd', { class: 'note', text: 'Sin un efecto relevante en el plazo, el costo ni el alcance.' }),
+          h('dt', null, impChip('SIN ANÁLISIS')), h('dd', { class: 'note', text: 'Se pide una decisión sin completar su impacto; hay que completarlo antes del comité.' }))))),
+    card('Las reglas del Comité', null, h('ol', { class: 'note', style: 'margin:0;padding-left:20px;display:grid;gap:6px' },
+      ['Sin ficha al día no hay agenda: el proyecto queda en la lista por regularizar.',
+        'Se trae la decisión, no solo el problema: con alternativas, una recomendación y lo que cuesta no tomarla.',
+        'Cinco minutos por proyecto: dos para la situación y el costo de no decidir, y tres para decidir.',
+        'Un rojo no se esconde en un promedio: el color lo pone la peor dimensión.',
+        `Decidimos lo nuestro y escalamos lo demás: los ajustes bajo el ${fmtPct(C.tolerancia)} los resuelve el Comité y lo que supera ese margen va al Comité Estratégico.`,
+        'Lo acordado se verifica: cada acuerdo tiene responsable, plazo y evidencia, y se revisa en el comité siguiente.'].map(t => h('li', { text: t })))),
+    card('Quién puede editar', null, h('p', { class: 'note', text: 'La PMO comparte la plataforma con cada persona por correo. Quien completa fichas o registra acuerdos necesita permiso de edición; quien solo consulta entra como lector. Cada cambio queda firmado con el nombre de quien lo hizo.' })));
+}
+
+/* APP: the ficha editor (saves by itself), the PMO page and the Excel download */
+const SCALARS = ['nombre', 'codigo', 'pilar', 'orden', 'mecanismo', 'nivel', 'jp', 'jpSocio', 'lider',
+  'ficha.corte', 'ficha.frase', 'ficha.alerta', 'ficha.alertaMotivo', 'ficha.trl.actual', 'ficha.trl.meta', 'ficha.ilr.actual', 'ficha.ilr.meta']
+  .concat(DIMS.flatMap(d => ['ficha.dims.' + d.key + '.a', 'ficha.dims.' + d.key + '.b']),
+    ['ficha.hito.nombre', 'ficha.hito.fecha', 'ficha.hito.verifica', 'ficha.preparo', 'ficha.reviso', 'ficha.fechaRevision']);
+const ARRAYS = ['ficha.cuellos', 'ficha.aspectos', 'ficha.decisiones'];
+const FIELD_PATHS = SCALARS.concat(ARRAYS);
+const LIMITES = { 'ficha.cuellos': 3, 'ficha.aspectos': 3, 'ficha.decisiones': 2 };
+const NUEVO = {
+  'ficha.cuellos': () => ({ que: '', efecto: '', accion: '', responsable: '', fecha: null, necesitaComite: '' }),
+  'ficha.aspectos': () => ({ que: '', porque: '', fecha: null, responsable: '' }),
+  'ficha.decisiones': () => ({ que: '', alternativas: '', recomendacion: '', fechaLimite: null, corresponde: '',
+    impacto: { dias: null, costo: null, hitos: null, riesgo: '', comoSeNota: '' } }),
+};
+
+function normalizeDraft(x) {
+  x.ficha = x.ficha || {};
+  const f = x.ficha;
+  f.dims = f.dims || {};
+  DIMS.forEach(d => { f.dims[d.key] = f.dims[d.key] || { a: null, b: null }; });
+  for (const k of ['cuellos', 'aspectos', 'decisiones']) if (!Array.isArray(f[k])) f[k] = [];
+  f.decisiones.forEach(d => { d.impacto = d.impacto || {}; });
+  f.hito = f.hito || {}; f.trl = f.trl || {}; f.ilr = f.ilr || {};
+}
+function draftFor(id) {
+  let d = S.drafts[id];
+  const doc = S.proyectos.get(id);
+  if (!d && doc) {
+    d = S.drafts[id] = { data: clone(doc), dirty: new Set(), saving: false, again: false, timer: null, status: '', savedAt: null };
+    normalizeDraft(d.data);
+  }
+  return d || null;
+}
+function mergeDrafts() {
+  for (const [id, d] of Object.entries(S.drafts)) {
+    const doc = S.proyectos.get(id);
+    if (!doc) continue;
+    for (const p of FIELD_PATHS) {
+      if (d.dirty.has(p)) continue;
+      const v = getPath(doc, p);
+      if (!same(getPath(d.data, p), v)) setPath(d.data, p, v === undefined ? null : clone(v));
+    }
+    d.data.actualizado = doc.actualizado; d.data.ejemplo = doc.ejemplo; d.data.activo = doc.activo;
+    normalizeDraft(d.data);
+    if (!d.dirty.size && !d.saving && !(S.route.view === 'ficha' && S.route.arg === id)) delete S.drafts[id];
+  }
+}
+function setField(id, path, value, arrayPath) {
+  const d = draftFor(id);
+  if (!d || !editable()) return;
+  setPath(d.data, path, value);
+  d.dirty.add(arrayPath || path);
+  refreshCalc(id);
+  scheduleSave(id);
+}
+function scheduleSave(id) {
+  const d = S.drafts[id];
+  clearTimeout(d.timer);
+  d.status = 'pending'; paintSave(id);
+  d.timer = setTimeout(() => saveDraft(id), 700);
+}
+async function saveDraft(id) {
+  const d = S.drafts[id];
+  if (!d || !d.dirty.size || !S.db) return;
+  if (d.saving) { d.again = true; return; }
+  const paths = [...d.dirty];
+  d.dirty.clear(); d.saving = true; d.status = 'pending'; paintSave(id);
+  const payload = {};
+  for (const p of paths) { const v = getPath(d.data, p); setPath(payload, p, v === undefined ? null : clone(v)); }
+  payload.actualizado = stamp();
+  const run = async () => {
+    try {
+      await S.db.doc('proyectos/' + id).update(payload);
+      d.status = 'ok'; d.savedAt = new Date();
+    } catch (err) {
+      paths.forEach(p => d.dirty.add(p));
+      d.status = 'err';
+      handleWriteError(err, null);
+    }
+  };
+  await run();
+  d.saving = false; paintSave(id);
+  if (d.again || (d.status === 'ok' && d.dirty.size)) { d.again = false; if (d.dirty.size) scheduleSave(id); }
+}
+function flushDrafts() {
+  for (const id of Object.keys(S.drafts)) { const d = S.drafts[id]; if (d.dirty.size) { clearTimeout(d.timer); saveDraft(id); } }
+}
+function saveStatus(id) {
+  const d = S.drafts[id];
+  if (!editable()) return h('span', { id: 'save-status', class: 'save', text: 'Solo lectura.' });
+  if (!d) return h('span', { id: 'save-status', class: 'save' });
+  if (d.status === 'err') return h('span', { id: 'save-status', class: 'save err', text: 'No se pudo guardar. Revise su conexión; se reintenta al seguir editando.' });
+  if (d.status === 'pending' || d.saving) return h('span', { id: 'save-status', class: 'save busy', text: 'Guardando…' });
+  if (d.savedAt) return h('span', { id: 'save-status', class: 'save ok', text: 'Guardado a las ' + d.savedAt.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) });
+  return h('span', { id: 'save-status', class: 'save', text: 'Los cambios se guardan solos.' });
+}
+function paintSave(id) { const el = document.getElementById('save-status'); if (el && S.route.view === 'ficha' && S.route.arg === id) el.replaceWith(saveStatus(id)); }
+function replaceById(id, node) { const el = document.getElementById(id); if (el && node) { node.id = id; el.replaceWith(node); } }
+function evalDraft(id) { const d = S.drafts[id]; return evaluarProyecto(Object.assign({}, d.data, { id }), S.cfg, historialArr()); }
+function refreshCalc(id) {
+  if (!(S.route.view === 'ficha' && S.route.arg === id)) return;
+  const d = S.drafts[id], e = evalDraft(id);
+  replaceById('calc-head', headChip(e));
+  replaceById('calc-result', resultPanel(e));
+  DIMS.forEach((dm, i) => replaceById('calc-dim-' + dm.key, dimCalc(e, i)));
+  replaceById('calc-aviso', avisoCosto(e));
+  d.data.ficha.decisiones.forEach((_, i) => replaceById('calc-dec-' + i, decCalc(d, i)));
+  replaceById('calc-lectura', lectura(e));
+}
+
+/* ---------- inputs bound to the draft */
+const RO = () => !editable();
+function fld(label, input, help, wide) {
+  return h('div', { class: 'f' + (wide === 2 ? ' span2' : ''), style: wide === true ? 'grid-column:1/-1' : null }, h('label', { for: input.id, text: label }), input, help ? h('span', { class: 'help', text: help }) : null);
+}
+function inText(pid, path, o) {
+  o = o || {};
+  const v = getPath(S.drafts[pid].data, path);
+  const id = 'fx-' + path.replace(/\./g, '-');
+  return h(o.area ? 'textarea' : 'input', { id, class: 'in', type: o.area ? null : 'text', rows: o.rows || (o.area ? 2 : null),
+    value: v == null ? '' : String(v), placeholder: o.ph || null, disabled: RO(), oninput: e => setField(pid, path, e.target.value, o.arr) });
+}
+function fmtNumIn(v, money) { return isNum(v) ? (money ? Math.round(v).toLocaleString('es-CL') : decComma(v)) : ''; }
+function inNum(pid, path, o) {
+  o = o || {};
+  const id = 'fx-' + path.replace(/\./g, '-');
+  const v = getPath(S.drafts[pid].data, path);
+  const shown = S.raw[id] !== undefined ? S.raw[id] : fmtNumIn(v, o.money);
+  return h('input', { id, class: 'in num', type: 'text', inputmode: o.int ? 'numeric' : 'decimal', value: shown, placeholder: o.ph || null, disabled: RO(),
+    oninput: e => { S.raw[id] = e.target.value; setField(pid, path, numOrNull(e.target.value), o.arr); },
+    onblur: e => { delete S.raw[id]; const d = S.drafts[pid]; if (d) e.target.value = fmtNumIn(getPath(d.data, path), o.money); } });
+}
+function inDate(pid, path, o) {
+  o = o || {};
+  const v = getPath(S.drafts[pid].data, path);
+  return h('input', { id: 'fx-' + path.replace(/\./g, '-'), class: 'in', type: 'date', value: v || '', disabled: RO(),
+    onchange: e => setField(pid, path, e.target.value || null, o.arr) });
+}
+function inSelect(pid, path, options, o) {
+  o = o || {};
+  const v = getPath(S.drafts[pid].data, path) || '';
+  const opts = options.slice();
+  if (v && !opts.includes(v)) opts.push(v);
+  return h('select', { id: 'fx-' + path.replace(/\./g, '-'), class: 'in', value: v, disabled: RO(),
+    onchange: e => { setField(pid, path, e.target.value, o.arr); if (o.rerender) render(); } },
+  h('option', { value: '', text: o.blank || 'Elija…' }), opts.map(x => h('option', { value: x, text: x })));
+}
+function siNo(pid, path, o) {
+  o = o || {};
+  const v = getPath(S.drafts[pid].data, path);
+  const yes = o.bool ? v === true : v === 'Sí', no = o.bool ? v === false || v == null : v === 'No';
+  const set = val => { setField(pid, path, o.bool ? val : (val ? 'Sí' : 'No'), o.arr); render(); };
+  return h('div', { class: 'seg', role: 'group', id: 'fx-' + path.replace(/\./g, '-'), 'aria-label': o.aria || null },
+    h('button', { type: 'button', 'aria-pressed': yes ? 'true' : 'false', disabled: RO(), onclick: () => set(true) }, 'Sí'),
+    h('button', { type: 'button', 'aria-pressed': no ? 'true' : 'false', disabled: RO(), onclick: () => set(false) }, 'No'));
+}
+
+/* ---------- computed parts of the ficha */
+function headChip(e) { return h('div', { class: 'inline' }, chip(e.global, { lg: true }), trend(e.tend)); }
+function resultPanel(e) {
+  const ant = e.anterior;
+  return h('div', { class: 'result' },
+    h('div', null, h('div', { class: 'k', text: 'Estado global' }), h('div', { class: 'val' }, chip(e.global, { lg: true }))),
+    h('div', null, h('div', { class: 'k', text: 'Índice de control' }), h('div', { class: 'val big tnum', text: indiceTxt(e.indice) })),
+    h('div', null, h('div', { class: 'k', text: 'Dimensiones con datos' }), h('div', { class: 'val big tnum', text: e.conDatos })),
+    h('div', null, h('div', { class: 'k', text: 'Comité anterior' }), h('div', { class: 'val inline' }, ant ? chip(ant.snap.global, { soft: true }) : h('span', { class: 'muted', text: 'Sin registro' }), trend(e.tend)),
+      ant ? h('div', { class: 'small muted', style: 'margin-top:4px', text: `Comité del ${dmy(ant.fecha)}; índice ${indiceTxt(ant.snap.indice)}.` }) : null),
+    h('div', { style: 'grid-column:1/-1' }, h('div', { class: 'k', text: 'Decisiones' }), h('div', { class: 'val', style: e.pide ? 'color:var(--accent-ink)' : null, text: e.pideTxt + '.' })));
+}
+function dimCalc(e, i) {
+  const ant = e.anterior && e.anterior.snap.dims ? e.anterior.snap.dims[DIMS[i].key] : '';
+  const fl = e.flechas[i];
+  return h('div', { class: 'calc' },
+    h('div', { class: 'calc-now' }, h('span', { class: 'ind', text: e.dims[i].indTxt || '' }), chip(e.dims[i].estado, { sq: true })),
+    ant ? h('div', { class: 'calc-prev small muted', title: 'Comité anterior' }, 'antes', chip(ant, { soft: true }),
+      fl ? h('span', { class: 'trend ' + (fl === '▲' ? 'up' : fl === '▼' ? 'down' : 'flat'), text: fl }) : null) : null);
+}
+function avisoCosto(e) { return e.avisoCosto ? h('div', { class: 'banner warn', style: 'margin:0', text: e.avisoCosto }) : h('div', { hidden: true }); }
+function decCalc(d, i) {
+  const dec = d.data.ficha.decisiones[i];
+  const im = evalImpacto(dec, i + 1, ((d.data.ficha.dims || {}).costo || {}).a, S.cfg);
+  if (!im) return h('div', { class: 'note muted', text: 'Escriba la decisión para calcular su impacto.' });
+  return h('div', { class: 'impres' }, impChip(im.nivel),
+    h('div', { style: 'flex:1 1 260px;min-width:0;display:grid;gap:3px' }, h('span', { text: im.frase }),
+      h('span', { class: 'small muted', text: [im.pct !== null ? `Costo adicional: ${fmtPct(im.pct, 1)} del presupuesto.` : '', im.quien ? `Decide: ${im.quien}.` : 'Indique si le corresponde al Comité.'].filter(Boolean).join(' ') })));
+}
+function lectura(e) {
+  return h('div', { class: 'lectura' }, h('span', { class: 'lbl', text: 'Así lo leerá el Comité' }),
+    h('p', { text: e.pide ? (e.frase || 'Falta el análisis de impacto.') : 'El proyecto no pide decisiones al Comité.' }), e.imp ? impChip(e.imp) : null);
+}
+
+/* ---------- the ficha editor */
+function fichaView(id) {
+  const p = S.proyectos.get(id);
+  if (!p) return h('div', { class: 'stack' }, pageHead('', 'No se encontró el proyecto', 'Puede que lo hayan archivado o que el enlace tenga un error.'), h('div', null, link('#fichas', 'Volver a las fichas', 'btn ghost')));
+  const d = draftFor(id);
+  const f = d.data.ficha;
+  const e = evalDraft(id);
+  const cfg = S.cfg || {};
+  const C = criterios(cfg);
+  const pils = pilaresLista(cfg);
+  const sec = (n, title, hint, body, idSec) => h('section', { class: 'card sec', id: idSec || null },
+    h('div', { class: 'card-h' }, h('h2', null, h('span', { class: 'sec-n', text: String(n) }), title), hint ? h('span', { class: 'hint', text: hint }) : null),
+    h('div', { class: 'card-b' }, body));
+  const rowcards = (arrPath, titleFn, bodyFn, addLabel) => {
+    const arr = getPath(d.data, arrPath);
+    return h('div', { class: 'stack', style: 'gap:10px' },
+      arr.length ? arr.map((x, i) => h('div', { class: 'rowcard' },
+        h('div', { class: 'rowcard-h' }, h('span', { class: 't', text: titleFn(i) }),
+          editable() ? h('button', { class: 'btn link', type: 'button', style: 'color:var(--rojo-ink)', onclick: () => { arr.splice(i, 1); d.dirty.add(arrPath); scheduleSave(id); render(); } }, 'Quitar') : null),
+        bodyFn(i))) : h('p', { class: 'note muted', text: 'Nada registrado todavía.' }),
+      editable() && arr.length < LIMITES[arrPath] ? h('div', null, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { arr.push(NUEVO[arrPath]()); d.dirty.add(arrPath); scheduleSave(id); render(); } }, addLabel)) : null);
+  };
+  const corteBanner = cfg.corte && f.corte !== cfg.corte ? h('div', { class: 'banner warn' },
+    h('div', { class: 'grow' }, h('b', { text: 'Ficha sin actualizar. ' }),
+      f.corte ? `Tiene el corte del ${dmy(f.corte)} y el mes pide el ${dmy(cfg.corte)}. Revise los datos y confirme el nuevo corte.` : `Todavía no tiene corte. Complete los datos y confirme el corte del ${dmy(cfg.corte)}.`),
+    editable() ? h('button', { class: 'btn sm', type: 'button', onclick: () => { setField(id, 'ficha.corte', cfg.corte); render(); } }, `Confirmar el corte del ${dmy(cfg.corte)}`) : null) : null;
+  return h('div', { class: 'stack' },
+    h('div', null, link('#fichas', '← Fichas', 'small')),
+    h('div', { class: 'ficha-head' },
+      h('div', { style: 'min-width:0;display:grid;gap:6px' }, h('div', { class: 'eyebrow', text: 'Paso 2 de 6: ficha del proyecto' }), h('h1', { text: d.data.nombre || 'Proyecto sin nombre' }),
+        h('div', { class: 'inline small muted', style: 'gap:4px 14px' }, pilChip(d.data.pilar), h('span', { text: d.data.codigo || id }), d.data.jp ? h('span', { text: 'JP: ' + d.data.jp }) : null,
+          d.data.activo === false ? h('b', { style: 'color:var(--rojo-ink)', text: 'Proyecto archivado' }) : null)),
+      h('div', { class: 'ficha-side' }, h('div', { id: 'calc-head' }, headChip(e)), saveStatus(id),
+        h('span', { class: 'small muted', text: editadoTxt(d.data.actualizado, d.data.ejemplo) }))),
+    corteBanner,
+    sec(1, 'Identificación', 'El JP la completa una vez y la revisa cada mes', h('div', { class: 'fgrid' },
+      fld('Proyecto', inText(id, 'nombre'), null, 2),
+      fld('Pilar', h('select', { id: 'fx-pilar', class: 'in', value: d.data.pilar || '', disabled: RO(), onchange: ev => { setField(id, 'pilar', ev.target.value); render(); } },
+        pils.map(x => h('option', { value: x.codigo, text: x.nombre })))),
+      fld('Código', inText(id, 'codigo')),
+      fld('Corte de los datos', inDate(id, 'ficha.corte'), cfg.corte ? `El mes pide el ${dmy(cfg.corte)}.` : null),
+      fld('Mecanismo', inSelect(id, 'mecanismo', (cfg.mecanismos && cfg.mecanismos.length ? cfg.mecanismos : MECANISMOS_DEF))),
+      fld('Nivel de gestión', inSelect(id, 'nivel', (cfg.niveles && cfg.niveles.length ? cfg.niveles : NIVELES_DEF))),
+      fld('JP ITL', inText(id, 'jp')), fld('JP del socio', inText(id, 'jpSocio')), fld('Líder de pilar', inText(id, 'lider')),
+      fld('TRL actual / meta', h('div', { class: 'inline', style: 'flex-wrap:nowrap' }, inNum(id, 'ficha.trl.actual', { int: true }), inNum(id, 'ficha.trl.meta', { int: true })), 'Escala de 1 a 9; se completa en el comité trimestral.'),
+      fld('ILR actual / meta', h('div', { class: 'inline', style: 'flex-wrap:nowrap' }, inNum(id, 'ficha.ilr.actual', { int: true }), inNum(id, 'ficha.ilr.meta', { int: true })), 'Escala de 1 a 9; se completa en el comité trimestral.'))),
+    sec(2, 'Resultado para el Comité', 'Se calcula solo con los datos de abajo', h('div', { class: 'stack' },
+      h('div', { id: 'calc-result' }, resultPanel(e)),
+      fld('El proyecto en una frase', inText(id, 'ficha.frase', { area: true, rows: 2, ph: 'Qué pasa y qué se necesita, como se lo contaría al Comité.' })),
+      h('div', { class: 'fgrid' },
+        fld('¿Alerta crítica?', siNo(id, 'ficha.alerta', { bool: true, aria: 'Alerta crítica' }), 'Incumplimiento del convenio, prueba de aceptación fallida, cambio sin autorización o riesgo para la seguridad. Deja el proyecto en rojo.'),
+        f.alerta ? fld('Motivo de la alerta', inText(id, 'ficha.alertaMotivo', { area: true }), null, 2) : null))),
+    sec(3, 'Semáforo por dimensión', 'Escriba los dos datos de cada fila', h('div', { class: 'stack', style: 'gap:12px' },
+      h('div', { class: 'dims', style: 'margin:-14px -16px 0' }, DIMS.map((dm, i) => {
+        const base = 'ficha.dims.' + dm.key;
+        const inp = k => dm.kind === 'days' ? inDate(id, base + '.' + k) : inNum(id, base + '.' + k, { money: dm.kind === 'cost', int: dm.kind !== 'cost' });
+        return h('div', { class: 'dim' }, h('span', { class: 'dn', text: dm.nombre }),
+          fld(dm.l1, inp('a')), fld(dm.l2, inp('b')), h('div', { id: 'calc-dim-' + dm.key }, dimCalc(e, i)));
+      })),
+      h('div', { id: 'calc-aviso' }, avisoCosto(e)),
+      h('p', { class: 'small muted', text: `Cómo se lee: el alcance es verde con el ${fmtPct(C.alcance.verde)} aceptado y amarillo desde el ${fmtPct(C.alcance.amarillo)}; el plazo es verde sin atraso y amarillo hasta ${C.plazo.amarillo} días; el costo es verde sin sobrecosto y amarillo hasta el ${fmtPct(C.costo.amarillo)}; los bloqueos y los riesgos son verdes si no hay ninguno y amarillos si todos tienen solución o respuesta; los acuerdos son verdes con el ${fmtPct(C.acuerdos.verde)} cumplido y amarillos desde el ${fmtPct(C.acuerdos.amarillo)}. Todo lo demás es rojo. Las flechas comparan con el comité anterior.` }))),
+    sec(4, 'Cuellos de botella', 'Lo que puede impedir el próximo resultado (hasta tres)', rowcards('ficha.cuellos', i => `Cuello de botella ${i + 1}`, i => {
+      const b = `ficha.cuellos.${i}`, o = { arr: 'ficha.cuellos' };
+      return h('div', { class: 'fgrid' }, fld('Cuello de botella', inText(id, b + '.que', o), null, true),
+        fld('Qué pasa si no se resuelve', inText(id, b + '.efecto', Object.assign({ area: true }, o))),
+        fld('Qué está haciendo el equipo', inText(id, b + '.accion', Object.assign({ area: true }, o))),
+        fld('Responsable', inText(id, b + '.responsable', o)), fld('Fecha', inDate(id, b + '.fecha', o)),
+        fld('¿Necesita al Comité?', siNo(id, b + '.necesitaComite', Object.assign({ aria: 'Necesita al Comité' }, o))));
+    }, 'Agregar cuello de botella')),
+    sec(5, 'Aspectos a tener en cuenta', 'Hitos, riesgos o dependencias de los próximos 60 días (hasta tres)', rowcards('ficha.aspectos', i => `Aspecto ${i + 1}`, i => {
+      const b = `ficha.aspectos.${i}`, o = { arr: 'ficha.aspectos' };
+      return h('div', { class: 'fgrid' }, fld('Aspecto', inText(id, b + '.que', o), null, true),
+        fld('Por qué importa', inText(id, b + '.porque', Object.assign({ area: true }, o)), null, true),
+        fld('Fecha', inDate(id, b + '.fecha', o)), fld('Responsable', inText(id, b + '.responsable', o)));
+    }, 'Agregar aspecto')),
+    sec(6, 'Decisiones y su impacto si no se deciden', 'Traiga la decisión, no solo el problema (hasta dos)', h('div', { class: 'stack', style: 'gap:12px' },
+      rowcards('ficha.decisiones', i => `Decisión ${i + 1}`, i => {
+        const b = `ficha.decisiones.${i}`, o = { arr: 'ficha.decisiones' };
+        return h('div', { class: 'stack', style: 'gap:12px' },
+          h('div', { class: 'fgrid c2' },
+            fld('Decisión o apoyo que se pide', inText(id, b + '.que', o), null, true),
+            fld('Alternativas', inText(id, b + '.alternativas', Object.assign({ area: true, ph: 'A) … B) …' }, o))),
+            fld('Recomendación del equipo', inText(id, b + '.recomendacion', Object.assign({ area: true }, o))),
+            fld('Fecha límite', inDate(id, b + '.fechaLimite', o)),
+            fld('¿Le corresponde al Comité?', siNo(id, b + '.corresponde', Object.assign({ aria: 'Le corresponde al Comité' }, o)),
+              `Sí: ajustes de plazo o alcance bajo el ${fmtPct(C.tolerancia)}, uso de reservas, reasignación de recursos o planes de mitigación. No: se escala al Comité Estratégico.`)),
+          h('div', { class: 'impbox' }, h('h3', { text: 'Impacto si no se decide' }),
+            h('div', { class: 'fgrid' },
+              fld('Atraso adicional (días)', inNum(id, b + '.impacto.dias', Object.assign({ int: true }, o))),
+              fld('Costo adicional ($)', inNum(id, b + '.impacto.costo', Object.assign({ money: true }, o))),
+              fld('Hitos o entregables en riesgo', inNum(id, b + '.impacto.hitos', Object.assign({ int: true }, o))),
+              fld('¿Qué se arriesga?', inSelect(id, b + '.impacto.riesgo', riesgosLista(cfg).map(r => r.nombre), Object.assign({ blank: 'Nada en particular' }, o))),
+              fld('Cómo se nota (qué se pierde)', inText(id, b + '.impacto.comoSeNota', Object.assign({ area: true }, o)), null, true)),
+            h('div', { id: 'calc-dec-' + i }, decCalc(d, i))));
+      }, 'Agregar decisión'),
+      h('div', { id: 'calc-lectura' }, lectura(e)))),
+    sec(7, 'Próximo hito y qué verificará el Comité', null, h('div', { class: 'fgrid' },
+      fld('Próximo hito', inText(id, 'ficha.hito.nombre'), null, false), fld('Fecha', inDate(id, 'ficha.hito.fecha')),
+      fld('Qué verificará el Comité', inText(id, 'ficha.hito.verifica'), null, true))),
+    sec(8, 'Revisión', 'Recuerde: sin ficha completa no hay agenda', h('div', { class: 'fgrid' },
+      fld('Preparó (JP ITL)', inText(id, 'ficha.preparo')), fld('Revisó (líder de pilar)', inText(id, 'ficha.reviso')),
+      fld('Fecha de revisión', inDate(id, 'ficha.fechaRevision')))),
+    h('div', { class: 'btn-row' }, link('#historia-' + id, 'Ver la historia del proyecto', 'btn ghost'), link('#tablero', 'Ir al tablero', 'btn ghost')));
+}
+
+/* ---------- PMO page */
+function formFrom(key, init) {
+  const cur = init();
+  let f = S.forms[key];
+  if (!f || (same(f.v, f.base) && !same(f.base, cur))) f = S.forms[key] = { v: clone(cur), base: clone(cur) };
+  return f;
+}
+function confirmBox(key, msg, yesLabel, onYes) {
+  return S.confirm === key ? h('div', { class: 'confirm' }, msg,
+    h('button', { class: 'btn danger sm', type: 'button', onclick: async () => { await onYes(); S.confirm = null; render(); } }, yesLabel),
+    h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { S.confirm = null; render(); } }, 'Cancelar')) : null;
+}
+function comiteView() {
+  const cfg = S.cfg || {};
+  const c = cartera();
+  const ed = editable();
+  const fechas = formFrom('fechas', () => ({ comite: cfg.comite || '', corte: cfg.corte || '' }));
+  const fv = fechas.v;
+  const cambia = cfg.comite && fv.comite && fv.comite !== cfg.comite;
+  const guardarFechas = async () => {
+    if (!isoOk(fv.comite) || !isoOk(fv.corte)) { toast('Escriba la fecha del comité y la fecha de corte.'); return; }
+    if (fv.corte > fv.comite) { toast('La fecha de corte debe ser anterior a la del comité.'); return; }
+    const body = { comite: fv.comite, corte: fv.corte, actualizado: stamp() };
+    const ok = await write(() => S.cfg ? S.db.doc('config/main').update(body) :
+      S.db.doc('config/main').set(Object.assign({ criterios: clone(CRITERIOS_DEF), riesgos: clone(RIESGOS_DEF), pilares: clone(PILARES_DEF),
+        mecanismos: MECANISMOS_DEF.slice(), niveles: NIVELES_DEF.slice(), ejemplo: false }, body)), 'Fechas guardadas: el mes quedó abierto.');
+    if (ok) { S.forms.fechas = null; scheduleRender(); }
+  };
+  const reg = cfg.comite ? S.historial.get(cfg.comite) : null;
+  const registrar = async () => {
+    const c2 = cartera();
+    const fotos = {}, agenda = c2.agenda.map(x => x.p.id);
+    for (const { p, e } of c2.filas) fotos[p.id] = fotoProyecto(p, e);
+    const mensajes = {};
+    for (const [code, m] of S.mensajes) if (m && m.comite === cfg.comite && m.texto) mensajes[code] = m.texto;
+    let doc = { fecha: cfg.comite, corte: cfg.corte || null, proyectos: fotos, mensajes, agenda, registrado: stamp(), ejemplo: !!cfg.ejemplo };
+    if (JSON.stringify(doc).length > 240000) { for (const k of Object.keys(fotos)) delete fotos[k].ficha; doc = Object.assign({}, doc, { proyectos: fotos }); }
+    await write(() => S.db.doc('historial/' + cfg.comite).set(doc), `Comité del ${dmy(cfg.comite)} registrado en el historial.`);
+  };
+  const comites = historialArr().filter(x => isoOk(x.fecha)).sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  return h('div', { class: 'stack' },
+    pageHead('PMO/VMO', 'Administrar el comité', 'Abrir el mes, cerrar el comité, mantener los proyectos y ajustar los criterios. Los cambios se ven al instante en todas las pantallas.'),
+    !ed ? h('div', { class: 'banner info' }, h('div', { class: 'grow', text: 'Esta página la usa la PMO. En modo de lectura puede revisarla, pero no cambiar nada.' })) : null,
+    h('div', { class: 'grid-2' },
+      card('Paso 1. Abrir el mes', `${c.alDia} de ${c.filas.length} fichas tienen el corte del mes`, h('div', { class: 'stack', style: 'gap:12px' },
+        h('div', { class: 'fgrid' },
+          h('div', { class: 'f' }, h('label', { for: 'cf-comite', text: 'Fecha del comité' }), h('input', { id: 'cf-comite', class: 'in', type: 'date', value: fv.comite, disabled: !ed, onchange: ev => { fv.comite = ev.target.value; render(); } }),
+            fv.comite ? h('span', { class: 'help', text: upperFirst(fechaLarga(fv.comite, true)) + '.' }) : null),
+          h('div', { class: 'f' }, h('label', { for: 'cf-corte', text: 'Fecha de corte' }), h('input', { id: 'cf-corte', class: 'in', type: 'date', value: fv.corte, disabled: !ed, onchange: ev => { fv.corte = ev.target.value; render(); } }),
+            h('span', { class: 'help', text: 'Las fichas con otra fecha quedan «sin actualizar».' }))),
+        cambia && !registrado() ? h('div', { class: 'banner warn', style: 'margin:0', text: `El comité del ${dmy(cfg.comite)} todavía no está en el historial. Regístrelo antes de abrir el mes siguiente; si no, esa foto se pierde.` }) : null,
+        ed ? h('div', { class: 'btn-row' }, h('button', { class: 'btn', type: 'button', disabled: same(fv, fechas.base), onclick: guardarFechas }, S.cfg ? 'Guardar las fechas' : 'Abrir el primer comité'),
+          !same(fv, fechas.base) ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.forms.fechas = null; render(); } }, 'Descartar') : null) : null)),
+      card('Paso 6. Cerrar el comité', reg ? 'Registrado' : 'Pendiente', h('div', { class: 'stack', style: 'gap:12px' },
+        !cfg.comite ? h('p', { class: 'note', text: 'Primero abra el mes con la fecha del comité.' }) :
+          h('p', { class: 'note', text: reg ? `El comité del ${dmy(cfg.comite)} ya está en el historial${reg.registrado && reg.registrado.en ? ', registrado el ' + new Date(reg.registrado.en).toLocaleString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}${reg.registrado && quien(reg.registrado.por) ? ' por ' + quien(reg.registrado.por) : ''}. Si corrigió algo después, puede volver a registrarlo.`
+            : `Guarda la foto de los ${c.filas.length} proyectos del comité del ${dmy(cfg.comite)}: su estado, sus decisiones, su impacto y el mensaje de cada líder. Hágalo después de la sesión, cuando los acuerdos ya estén registrados.` }),
+        cfg.comite && ed ? (reg ? (S.confirm === 'rereg' ? confirmBox('rereg', 'La foto anterior se reemplaza por la de ahora.', 'Sí, volver a registrar', registrar)
+          : h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.confirm = 'rereg'; render(); } }, 'Volver a registrar')))
+          : h('div', null, h('button', { class: 'btn', type: 'button', onclick: registrar }, `Registrar el comité del ${dmy(cfg.comite)}`))) : null,
+        comites.length ? h('div', { class: 'tw' }, h('table', { class: 't' },
+          h('thead', null, h('tr', null, ['Comité', 'Corte', 'Proyectos', ''].map((x, i) => h('th', { class: i === 2 ? 'c' : null, text: x })))),
+          h('tbody', null, comites.map(x => [h('tr', null, h('td', { class: 'tnum' }, h('b', { text: dmy(x.fecha) })), h('td', { class: 'tnum', text: dmy(x.corte) }),
+            h('td', { class: 'c tnum', text: String(Object.keys(x.proyectos || {}).length) }),
+            h('td', { class: 'r' }, ed ? h('button', { class: 'btn link', type: 'button', style: 'color:var(--rojo-ink)', onclick: () => { S.confirm = 'delh-' + x.fecha; render(); } }, 'Borrar') : null)),
+            S.confirm === 'delh-' + x.fecha ? h('tr', null, h('td', { colspan: 4 }, confirmBox('delh-' + x.fecha, `¿Borrar el comité del ${dmy(x.fecha)} del historial?`, 'Sí, borrar',
+              () => write(() => S.db.doc('historial/' + x.fecha).delete(), 'Comité borrado del historial.')))) : null])))) : null))),
+    proyectosAdmin(ed),
+    h('div', { class: 'grid-2' }, criteriosCard(ed), riesgosCard(ed)),
+    ejemploCard(ed));
+}
+function proyectosAdmin(ed) {
+  const cfg = S.cfg || {};
+  const lista = ordenarProyectos(proyectosArr(), cfg);
+  const pils = pilaresLista(cfg);
+  const editId = S.open.editProyecto;
+  const nuevo = S.open.nuevoProyecto;
+  const formP = (p) => {
+    const key = p ? 'proy-' + p.id : 'proyNuevo';
+    const f = formFrom(key, () => p ? { pilar: p.pilar || pils[0].codigo, orden: isNum(p.orden) ? p.orden : '', nombre: p.nombre || '', codigo: p.codigo || p.id,
+      jp: p.jp || '', jpSocio: p.jpSocio || '', lider: p.lider || '', mecanismo: p.mecanismo || '', nivel: p.nivel || '' }
+      : { pilar: pils[0].codigo, orden: '', nombre: '', codigo: '', jp: '', jpSocio: '', lider: '', mecanismo: '', nivel: '' });
+    const v = f.v, pre = p ? 'ep-' : 'np-';
+    const inp = (k, label, type) => h('div', { class: 'f' }, h('label', { for: pre + k, text: label }), h('input', { id: pre + k, class: 'in', type: type || 'text', value: v[k] == null ? '' : String(v[k]), oninput: ev => { v[k] = ev.target.value; } }));
+    const sel = (k, label, opts) => h('div', { class: 'f' }, h('label', { for: pre + k, text: label }),
+      h('select', { id: pre + k, class: 'in', value: v[k] || '', onchange: ev => { v[k] = ev.target.value; } }, opts.map(([val, txt]) => h('option', { value: val, text: txt }))));
+    const guardar = async () => {
+      if (!v.nombre.trim()) { toast('Escriba el nombre del proyecto.'); return; }
+      const orden = numOrNull(v.orden);
+      const body = { pilar: v.pilar, orden: orden === null ? null : Math.round(orden), nombre: v.nombre.trim(), codigo: v.codigo.trim(), jp: v.jp.trim(), jpSocio: v.jpSocio.trim(),
+        lider: v.lider.trim(), mecanismo: v.mecanismo, nivel: v.nivel, actualizado: stamp() };
+      let ok;
+      if (p) ok = await write(() => S.db.doc('proyectos/' + p.id).update(body), 'Proyecto actualizado.');
+      else {
+        let base = (body.codigo || body.nombre).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'P';
+        let pid = base, k = 2;
+        while (S.proyectos.has(pid)) pid = `${base}-${k++}`;
+        if (!body.codigo) body.codigo = pid;
+        if (body.orden === null) body.orden = lista.filter(x => x.pilar === body.pilar).reduce((m, x) => Math.max(m, isNum(x.orden) ? x.orden : 0), 0) + 1;
+        ok = await write(() => S.db.doc('proyectos/' + pid).set(Object.assign(body, { activo: true, ficha: { corte: null, frase: '', alerta: false, dims: {}, cuellos: [], aspectos: [], decisiones: [], hito: {} } })), 'Proyecto creado. Su JP ya puede completar la ficha.');
+      }
+      if (ok) { S.forms[key] = null; S.open.editProyecto = null; S.open.nuevoProyecto = false; render(); }
+    };
+    return h('div', { class: 'rowcard', style: 'margin:12px 16px' }, h('h3', { text: p ? 'Editar proyecto' : 'Nuevo proyecto' }),
+      h('div', { class: 'fgrid' }, sel('pilar', 'Pilar', pils.map(x => [x.codigo, x.nombre])), inp('nombre', 'Proyecto'), inp('codigo', 'Código'), inp('orden', 'N° en el pilar'),
+        inp('jp', 'JP ITL'), inp('jpSocio', 'JP del socio'), inp('lider', 'Líder de pilar'),
+        sel('mecanismo', 'Mecanismo', [['', 'Elija…']].concat((cfg.mecanismos || MECANISMOS_DEF).map(x => [x, x]))),
+        sel('nivel', 'Nivel de gestión', [['', 'Elija…']].concat((cfg.niveles || NIVELES_DEF).map(x => [x, x])))),
+      h('div', { class: 'btn-row' }, h('button', { class: 'btn', type: 'button', onclick: guardar }, p ? 'Guardar cambios' : 'Crear proyecto'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.forms[key] = null; S.open.editProyecto = null; S.open.nuevoProyecto = false; render(); } }, 'Cancelar')));
+  };
+  return card('Proyectos', h('span', { class: 'inline' }, h('span', { class: 'hint', text: 'Archivar quita el proyecto del comité sin borrar su historia' }),
+    ed && !nuevo ? h('button', { class: 'btn sm', type: 'button', onclick: () => { S.open.nuevoProyecto = true; S.open.editProyecto = null; render(); } }, 'Nuevo proyecto') : null),
+  h('div', null, nuevo && ed ? formP(null) : null,
+    lista.length ? h('div', { class: 'tw' }, h('table', { class: 't' },
+      h('thead', null, h('tr', null, ['Pilar', 'N°', 'Proyecto', 'Código', 'JP ITL', 'Líder', 'Estado', ''].map((x, i) => h('th', { class: i === 1 ? 'c' : null, text: x })))),
+      h('tbody', null, lista.map(p => editId === p.id && ed ? h('tr', null, h('td', { colspan: 8 }, formP(p))) : h('tr', null,
+        h('td', null, pilChip(p.pilar)), h('td', { class: 'c tnum', text: isNum(p.orden) ? String(p.orden) : '' }),
+        h('td', { class: 'nm minw-180' }, link('#ficha-' + p.id, p.nombre || '(sin nombre)')), h('td', { text: p.codigo || p.id }),
+        h('td', { text: p.jp || '' }), h('td', { text: p.lider || '' }),
+        h('td', null, p.activo === false ? h('span', { class: 'muted', text: 'Archivado' }) : h('span', { style: 'color:var(--verde-ink)', text: 'Activo' })),
+        h('td', { class: 'r', style: 'white-space:nowrap' }, ed ? [
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { S.open.editProyecto = p.id; S.open.nuevoProyecto = false; render(); } }, 'Editar'), ' ',
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => write(() => S.db.doc('proyectos/' + p.id).update({ activo: p.activo === false, actualizado: stamp() }), p.activo === false ? 'Proyecto reactivado.' : 'Proyecto archivado.') }, p.activo === false ? 'Reactivar' : 'Archivar')] : null))))))
+      : h('p', { class: 'empty', text: 'Todavía no hay proyectos.' })), { flush: true });
+}
+function criteriosCard(ed) {
+  const C = criterios(S.cfg);
+  const f = formFrom('crit', () => ({
+    alcV: C.alcance.verde * 100, alcA: C.alcance.amarillo * 100, plzV: C.plazo.verde, plzA: C.plazo.amarillo,
+    cstV: C.costo.verde * 100, cstA: C.costo.amarillo * 100, acuV: C.acuerdos.verde * 100, acuA: C.acuerdos.amarillo * 100,
+    tol: C.tolerancia * 100, impD: C.impactoAlto.dias, impP: C.impactoAlto.pct * 100, min: C.minPorProyecto, blq: C.bloqueDecisiones, dur: C.duracion }));
+  const v = f.v;
+  const n = (k, label, unit) => h('div', { class: 'f' }, h('label', { for: 'cr-' + k, text: label + (unit ? ` (${unit})` : '') }),
+    h('input', { id: 'cr-' + k, class: 'in num', type: 'text', inputmode: 'decimal', value: decComma(Math.round(v[k] * 100) / 100), disabled: !ed,
+      oninput: ev => { const x = numOrNull(ev.target.value); if (x !== null) v[k] = x; const b = document.getElementById('btn-crit'); if (b) b.disabled = same(v, f.base); } }));
+  const guardar = async () => {
+    const pc = x => Math.round(x * 100) / 10000;
+    const crit = { alcance: { verde: pc(v.alcV), amarillo: pc(v.alcA) }, plazo: { verde: v.plzV, amarillo: v.plzA }, costo: { verde: pc(v.cstV), amarillo: pc(v.cstA) },
+      acuerdos: { verde: pc(v.acuV), amarillo: pc(v.acuA) }, tolerancia: pc(v.tol), impactoAlto: { dias: v.impD, pct: pc(v.impP) },
+      minPorProyecto: v.min, bloqueDecisiones: v.blq, duracion: v.dur };
+    const ok = await write(() => S.db.doc('config/main').update({ criterios: crit, actualizado: stamp() }), 'Criterios guardados: los colores se recalcularon.');
+    if (ok) { S.forms.crit = null; scheduleRender(); }
+  };
+  return card('Criterios del semáforo y del impacto', 'Valores de partida para el piloto; conviene revisarlos después de tres comités', h('div', { class: 'stack', style: 'gap:12px' },
+    h('div', { class: 'fgrid', style: 'grid-template-columns:repeat(auto-fill,minmax(170px,1fr))' },
+      n('alcV', 'Alcance: verde desde', '%'), n('alcA', 'Alcance: amarillo desde', '%'), n('plzV', 'Plazo: verde hasta', 'días'), n('plzA', 'Plazo: amarillo hasta', 'días'),
+      n('cstV', 'Costo: verde hasta', '%'), n('cstA', 'Costo: amarillo hasta', '%'), n('acuV', 'Acuerdos: verde desde', '%'), n('acuA', 'Acuerdos: amarillo desde', '%'),
+      n('tol', 'Tolerancia del Comité', '%'), n('impD', 'Impacto alto: atraso sobre', 'días'), n('impP', 'Impacto alto: costo sobre', '%'),
+      n('min', 'Minutos por proyecto'), n('blq', 'Bloque de decisiones', 'min'), n('dur', 'Duración de la sesión', 'min')),
+    h('p', { class: 'note', text: 'El costo del impacto alto se mide como porcentaje del presupuesto vigente. La tolerancia del 10 % es el ejemplo del Reglamento de Gobernanza (sección 3.4) para plazo y alcance; aplicarla también al costo es una propuesta por confirmar.' }),
+    ed ? h('div', null, h('button', { class: 'btn', type: 'button', id: 'btn-crit', disabled: same(v, f.base), onclick: guardar }, 'Guardar criterios')) : null));
+}
+function riesgosCard(ed) {
+  const f = formFrom('ries', () => riesgosLista(S.cfg).map(r => ({ nombre: r.nombre, critico: !!r.critico })));
+  const v = f.v;
+  return card('¿Qué se arriesga?', 'Lo marcado como crítico deja el impacto en alto', h('div', { class: 'stack', style: 'gap:8px' },
+    v.map((r, i) => h('div', { class: 'inline', style: 'flex-wrap:nowrap' },
+      h('input', { id: 'ri-n-' + i, class: 'in', type: 'text', value: r.nombre, disabled: !ed, 'aria-label': 'Nombre', oninput: ev => { r.nombre = ev.target.value; } }),
+      h('label', { class: 'inline small', style: 'flex:none;gap:6px' }, h('input', { id: 'ri-c-' + i, type: 'checkbox', checked: r.critico, disabled: !ed, onchange: ev => { r.critico = ev.target.checked; render(); } }), 'Crítico'),
+      ed ? h('button', { class: 'btn link', type: 'button', style: 'color:var(--rojo-ink)', 'aria-label': 'Quitar', onclick: () => { v.splice(i, 1); render(); } }, 'Quitar') : null)),
+    ed ? h('div', { class: 'btn-row' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { v.push({ nombre: '', critico: false }); render(); } }, 'Agregar'),
+      h('button', { class: 'btn sm', type: 'button', onclick: async () => {
+        const lista = v.filter(r => r.nombre.trim()).map(r => ({ nombre: r.nombre.trim(), critico: !!r.critico }));
+        const ok = await write(() => S.db.doc('config/main').update({ riesgos: lista, actualizado: stamp() }), 'Lista guardada.');
+        if (ok) { S.forms.ries = null; scheduleRender(); }
+      } }, 'Guardar la lista')) : null));
+}
+function ejemploCard(ed) {
+  const docs = [['proyectos', proyectosArr()], ['acuerdos', acuerdosArr()], ['historial', historialArr()], ['mensajes', [...S.mensajes.values()]]]
+    .flatMap(([col, arr]) => arr.filter(x => x && x.ejemplo).map(x => [col, x.id || x.fecha]));
+  if (!docs.length && !(S.cfg && S.cfg.ejemplo)) return null;
+  const borrar = async () => {
+    S.busy = true; render();
+    let n = 0;
+    try {
+      for (const [col, id] of docs) { await S.db.doc(col + '/' + id).delete(); n++; }
+      if (S.cfg) await S.db.doc('config/main').update({ ejemplo: false, actualizado: stamp() });
+      toast(`Se borraron ${n} registros de ejemplo. Ya puede crear los proyectos reales.`);
+    } catch (e) { handleWriteError(e); }
+    S.busy = false; render();
+  };
+  return card('Datos de ejemplo', null, h('div', { class: 'stack', style: 'gap:10px' },
+    h('p', { class: 'note', text: `Hay ${docs.length} registros de ejemplo: los ocho proyectos ficticios, sus acuerdos, los comités de febrero y marzo y los mensajes de los líderes. Bórrelos cuando vaya a cargar los proyectos reales; los criterios se mantienen.` }),
+    ed ? (S.confirm === 'ejemplo' ? confirmBox('ejemplo', '¿Borrar todos los datos de ejemplo? No se puede deshacer.', 'Sí, borrar el ejemplo', borrar)
+      : h('div', null, h('button', { class: 'btn ghost', type: 'button', disabled: S.busy, onclick: () => { S.confirm = 'ejemplo'; render(); } }, S.busy ? 'Borrando…' : 'Borrar los datos de ejemplo'))) : null));
+}
+
+/* ---------- Excel download */
+function loadXLSX() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return XLSX_URLS.reduce((prev, url) => prev.then(x => x || new Promise(res => {
+    const s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = () => res(window.XLSX || null); s.onerror = () => res(null);
+    document.head.append(s);
+  })), Promise.resolve(null));
+}
+async function exportExcel() {
+  if (!S.dl || S.busy) return;
+  S.busy = true; render();
+  try {
+    const X = await loadXLSX();
+    if (!X) { toast('No se pudo preparar el archivo. Revise su conexión e intente de nuevo.'); return; }
+    const cfg = S.cfg || {}, c = cartera(), t = c.tiles;
+    const wb = X.utils.book_new();
+    const add = (name, rows, widths) => { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({ wch: w })); X.utils.book_append_sheet(wb, ws, name); };
+    add('Tablero', [['Comité de Seguimiento ITL'], ['Fecha del comité', dmy(cfg.comite)], ['Fecha de corte', dmy(cfg.corte)], [],
+      ['Indicador', 'Valor'], ['Proyectos', t.proyectos], ['Verde', t.verde], ['Amarillo', t.amarillo], ['Rojo', t.rojo], ['Sin datos o sin actualizar', t.sinDatos],
+      ['Empeoraron', t.empeoraron], ['Piden decisión', t.piden], ['Impacto alto si no se decide', t.impactoAlto], ['Se escalan', t.escalan],
+      ['Minutos de agenda', t.minutos], ['Acuerdos vencidos', t.vencidos], [], ['Tiempo para decisiones', c.tiempoTxt]], [30, 22]);
+    add('Agenda', [['Orden', 'Pilar', 'Proyecto', 'Estado', 'Decisión que pide', 'Impacto si no se decide', 'Si no se decide', 'Quién decide']]
+      .concat(c.agenda.map(({ p, e }, i) => [i + 1, pilarDe(p.pilar).nombre, p.nombre, e.global, e.decShow, e.imp, e.corto, e.quien])), [7, 20, 40, 12, 48, 14, 60, 30]);
+    add('Proyectos', [['Pilar', 'Proyecto', 'Código', 'JP ITL', 'Líder', 'Corte de la ficha', 'Estado global', 'Índice'].concat(DIMS.map(d => d.corto),
+      ['Tendencia', 'El proyecto en una frase', 'Decisión que pide', 'Impacto si no se decide', 'Si no se decide', 'Quién decide', 'Próximo hito', 'Fecha del hito'])]
+      .concat(c.filas.map(({ p, e }) => [pilarDe(p.pilar).nombre, p.nombre, p.codigo || p.id, p.jp || '', p.lider || '', dmy((p.ficha || {}).corte), e.global, indiceTxt(e.indice).replace(' ', ' ')]
+        .concat(e.dims.map(x => x.estado), [e.tend, (p.ficha || {}).frase || '', e.decShow, e.imp, e.corto, e.pide ? e.quien : '', ((p.ficha || {}).hito || {}).nombre || '', dmy(((p.ficha || {}).hito || {}).fecha)]))),
+      [20, 40, 14, 18, 18, 14, 14, 10, 11, 11, 11, 11, 11, 11, 14, 60, 48, 14, 60, 30, 36, 14]);
+    add('Acuerdos', [['N°', 'Fecha del comité', 'Pilar', 'Proyecto', 'Acuerdo o decisión', 'Responsable', 'Plazo', 'Evidencia', 'Estado', 'Situación']]
+      .concat(acuerdoFilas().map(x => [x.n, dmy(x.a.comite), x.p ? pilarDe(x.p.pilar).nombre : '', x.p ? x.p.nombre : (x.a.proyecto || ''), x.a.texto || '',
+        x.a.responsable || '', dmy(x.a.plazo), x.a.evidencia || '', x.a.estado || 'En curso', x.sit])), [5, 14, 20, 40, 50, 18, 12, 30, 12, 12]);
+    const hist = [['Fecha del comité', 'Pilar', 'Proyecto', 'Estado global', 'Índice'].concat(DIMS.map(d => d.corto), ['El proyecto en una frase', 'Decisión 1', 'Impacto si no se decidía', 'Si no se decidía', 'Próximo hito'])];
+    historialArr().filter(x => isoOk(x.fecha)).sort((a, b) => a.fecha < b.fecha ? -1 : 1).forEach(x => {
+      Object.values(x.proyectos || {}).forEach(s => hist.push([dmy(x.fecha), pilarDe(s.pilar).nombre, s.nombre, s.global, indiceTxt(s.indice).replace(' ', ' ')]
+        .concat(DIMS.map(d => (s.dims || {})[d.key] || ''), [s.frase || '', ((s.decisiones || [])[0] || {}).que || '', s.imp || '', s.impTxt || '', s.hito || ''])));
+    });
+    add('Historial', hist, [14, 20, 40, 14, 10, 11, 11, 11, 11, 11, 11, 60, 48, 14, 60, 36]);
+    const buf = X.write(wb, { bookType: 'xlsx', type: 'array' });
+    await S.dl.save({ filename: `Comité de Seguimiento ${cfg.comite || 'sin fecha'}.xlsx`, data: buf });
+    toast('Archivo descargado.');
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'declined') toast('Descarga cancelada.');
+    else if (code === 'host_unavailable') toast('Esta aplicación no puede guardar archivos. Abra la plataforma en un navegador o en un computador.');
+    else toast('No se pudo descargar el archivo. Intente de nuevo.');
+  } finally { S.busy = false; render(); }
+}
+
+boot();
+
+})();
+</script>
+</body>
+</html>
